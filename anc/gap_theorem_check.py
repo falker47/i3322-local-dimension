@@ -1,5 +1,4 @@
-"""Floating-point and symbolic checks of Theorem 13 of the second version of the paper
-(strategies with a spectral gap).
+"""Floating-point and symbolic checks of Theorem 13 of the paper (strategies with a spectral gap).
 Not part of the proof.  The exact check of the algebra, with the standard library only,
 is verify_gap_theorem.py.
 

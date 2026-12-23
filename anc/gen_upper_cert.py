@@ -29,7 +29,7 @@ from operator import itemgetter
 
 from scipy.optimize import minimize
 
-MARGIN = 1e-7           # float safety margin; the verifier needs only <= 0 in exact arithmetic
+MARGIN = 1e-7           # float safety margin; the verifier needs only < 0 in exact arithmetic
 TDEN = 1 << 12          # denominators of the rational t, r
 MAXLEVEL = 16
 

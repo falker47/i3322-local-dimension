@@ -1,4 +1,4 @@
-"""Why the method stops at local dimension 3 (exact arithmetic, standard library).
+"""Why the bound of Proposition 5 does not extend to two arbitrary angles (exact arithmetic, standard library).
 
 The proof of beta_3 = 1/4 bounds 1 + I3322 by the functional
 

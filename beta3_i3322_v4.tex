@@ -1,4 +1,4 @@
-% Compile with:  pdflatex beta3_i3322_v3, three times.
+% Compile with:  pdflatex beta3_i3322_v4, three times.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -7,7 +7,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
-\hypersetup{pdftitle={The maximum of the I3322 Bell inequality for qutrits is 1/4},
+\hypersetup{pdftitle={The maximum of the I3322 Bell inequality up to local dimension four is 1/4},
             pdfauthor={Maurizio Falconi}}
 
 \newtheorem{theorem}{Theorem}
@@ -26,7 +26,7 @@
 \newcommand{\rows}{\mathcal{L}}
 \newcommand{\file}[1]{\texttt{#1}}
 
-\title{The maximum of the $\Ibell$ Bell inequality for qutrits is $1/4$}
+\title{The maximum of the $\Ibell$ Bell inequality\\ up to local dimension four is $1/4$}
 \author{Maurizio Falconi\thanks{Independent researcher, Parma, Italy. \texttt{maurizio.falconi47@gmail.com}}}
 \date{December 2026}
 
@@ -37,24 +37,23 @@
 The $\Ibell$ inequality is the simplest bipartite Bell inequality after CHSH, and its
 maximal quantum value is not attained in finite dimension. Let $\beta_k$ be its maximum when
 both local dimensions are at most $k$. Pauwels proved $\beta_2=1/4$ and left $k\ge 3$ open.
-We prove $\beta_3=1/4$. The upper bound combines Jordan's lemma with a Cauchy--Schwarz
-estimate carrying one free multiplier per party; this reduces the claim to an inequality in
-two real parameters, tight at one point. Near that point two of its $25$ cases follow from a
-trigonometric identity; the rest follows from a certificate of 904 boxes that a short
-program checks in exact rational arithmetic. The same argument gives $\Ibell\le 1/4$ in any
-finite dimension when the first two measurements of each party are projective and have a
-single Jordan angle, and for every state of Schmidt number at most three; a value above
-$1/4$ therefore certifies Schmidt number at least four. The qutrit strategies with value
-$1/4$ are exactly the known one-parameter family on a maximally entangled pair of qubits. A
-rational strategy in local dimension twelve, of the chain type of P\'al and V\'ertesi, has
-value above $1/4+6\times10^{-5}$, so the smallest $k$ with $\beta_k>1/4$ satisfies $4\le
-k\le12$. By a second exact certificate, open chains with at most eleven Schmidt coefficients
-have value at most $1/4-10^{-4}$. An example shows that the estimate does not extend to two
-arbitrary Jordan angles for one party, so $\beta_4$ remains open. It does extend to any
-number of small enough angles: if the first two measurements of each party are projective
-and $\|B_1-B_2\|\le0.6196$ in operator norm, or $\|A_1-A_2\|\le0.6196$, then $\Ibell\le1/4$
-in any finite dimension and for every state. A value above $1/4$ with such measurements thus
-requires both norms to exceed $0.6196$; in the two-qubit strategy they are $1/2$.
+We prove $\beta_3=\beta_4=1/4$. For qutrits, Jordan's lemma and a Cauchy--Schwarz estimate
+with one free multiplier per party reduce the claim to an inequality in two real parameters,
+tight at one point. Near that point two of its $25$ cases follow from a trigonometric
+identity; the rest follows from a certificate of 904 boxes that a short program checks in
+exact arithmetic. An example shows that this estimate does not extend to two arbitrary Jordan
+angles for one party. In dimension four we therefore keep one matrix element of the third
+observable of one party, and a further certificate, of 8989 boxes, completes the proof. Hence
+$\Ibell\le1/4$ for every state of Schmidt number at most four, and a value above $1/4$
+certifies Schmidt number at least five. The qutrit strategies with value $1/4$ are exactly
+the known one-parameter family on a maximally entangled pair of qubits. A rational strategy
+in local dimension twelve, of the chain type of P\'al and V\'ertesi, has value above
+$1/4+6\times10^{-5}$, so the smallest $k$ with $\beta_k>1/4$ satisfies $5\le k\le12$. By
+another exact certificate, open chains with at most eleven Schmidt coefficients have value at
+most $1/4-10^{-4}$. If the first two measurements of each party are projective, then
+$\Ibell\le1/4$ in any finite dimension and for every state when each party has a single
+Jordan angle, and also when $\|A_1-A_2\|\le0.6196$ or $\|B_1-B_2\|\le0.6196$ in operator
+norm; in the two-qubit strategy these norms are $1/2$.
 \end{abstract}
 
 \section{Introduction}
@@ -88,8 +87,9 @@ repository that accompanies Ref.~\cite{Douglas}. A proved bound for a restricted
 is due to Vidick and Wehner \cite{VW11}: with a maximally entangled state of any dimension the
 value is at most $1/4$.
 
-In this note we prove $\beta_3=1/4$ (Theorem~\ref{thm:beta3}). The lower bound is the
-standard two-qubit strategy. For the upper bound we write the Bell operator in the variables
+In this note we prove $\beta_3=1/4$ (Theorem~\ref{thm:beta3}) and $\beta_4=1/4$
+(Theorem~\ref{thm:beta4}). The lower bound is the
+standard two-qubit strategy. For the upper bound with $k=3$ we write the Bell operator in the variables
 used in Refs.~\cite{Pauwels,Coladangelo}, decompose each local space with Jordan's lemma and
 bound the two terms that contain the third measurements by Cauchy--Schwarz. The result is a
 bound by the largest entry of a finite table that depends on the Jordan angles and on one
@@ -113,7 +113,7 @@ Theorem~\ref{thm:single} for arbitrary finite dimension and, by compression to t
 of the reduced states, the statement about Schmidt numbers
 (Corollary~\ref{cor:schmidt}). With two different angles for one party, which is possible from
 local dimension four on, the table cannot in general be brought to at most $5/4$; we give an explicit
-example in Section~\ref{sec:discussion}. The value of $\beta_4$ remains open.
+example in Section~\ref{sec:discussion}.
 
 The estimate does extend to any number of Jordan angles if the angles are small enough
 (Section~\ref{sec:gap}). Let $A_1,A_2,B_1,B_2$ be projectors on spaces of any finite
@@ -131,8 +131,19 @@ party that stay away from $0$. For chains, Ref.~\cite[Sec.~II\,B]{Pauwels} notes
 value above $1/4$ requires the labels to vary along the chain; Corollary~\ref{cor:gap} says,
 for arbitrary strategies, how far from $\pm1$ the labels of each party have to reach.
 
+For $k=4$ the angles that these results leave are treated in Section~\ref{sec:dimfour}. The main tool
+is a second estimate, which applies the Cauchy--Schwarz inequality only to the term that contains
+the third measurement of one party, and keeps the third observable of the other party as an
+operator. At most one number of this operator is needed, the modulus of its matrix element
+between the two vectors of a Jordan block whose angle is close to $\pi/6$, the angle of the
+two-qubit strategy. Only when each party has one angle close to $\pi/6$ and a second one in a certain
+interval do we use the first estimate, with suitable multipliers. What remains are inequalities in a
+few real parameters, which are proved by a certificate that is again checked in exact arithmetic. As for $k=3$, the bound holds for states and
+not only for spaces: $\Ibell\le1/4$ for every state of Schmidt number at most four
+(Corollary~\ref{cor:dimfour}). The proof does not extend to $k=5$.
+
 Two further results concern the value $1/4$ itself. First, the cases of equality in the
-argument give all strategies of qutrits with value $1/4$ (Theorem~\ref{thm:optimal}): the
+argument for $k=3$ give all strategies of qutrits with value $1/4$ (Theorem~\ref{thm:optimal}): the
 state is a maximally entangled state of two qubits, the first two measurements of each party
 are those of the standard strategy on its support, and the third measurements contain an
 angle on which the correlations depend. This one-parameter family is known. It was found in
@@ -148,9 +159,9 @@ $0.25$ only for $n\ge12$. We give a strategy with rational projectors on
 $\mathbb{C}^{12}\otimes\mathbb{C}^{12}$ whose value is larger than $1/4+6\times10^{-5}$, and
 we prove that every open chain with at most eleven Schmidt coefficients has value at most
 $1/4-10^{-4}$, whatever its parameters and its ends (Theorem~\ref{thm:chains}). The smallest
-$k$ with $\beta_k>1/4$ is therefore between $4$ and $12$: the lower end is
-Theorem~\ref{thm:beta3}, the upper end is the strategy in dimension twelve, and the bound
-for open chains does not enter. The proof for the chains uses a second certificate, also
+$k$ with $\beta_k>1/4$ is therefore between $5$ and $12$: the lower end is
+Theorem~\ref{thm:beta4}, the upper end is the strategy in dimension twelve, and the bound
+for open chains does not enter. The proof for the chains uses another certificate, also
 checked in exact arithmetic (Section~\ref{sec:chains}). It does not cover the chains that
 close into a cycle, to which the standard two-qubit strategy belongs.
 
@@ -205,9 +216,12 @@ are at least four.
 Bell inequalities whose maximal value depends on the dimension are dimension witnesses
 \cite{Brunner}. In this language Ref.~\cite{Pauwels} shows that a value above $1/4$ excludes
 qubits, and Corollary~\ref{cor:schmidt} shows that it excludes qutrits as well, for the
-Schmidt number and not only for the dimension of the local spaces. No strategy of local
+Schmidt number and not only for the dimension of the local spaces. Section~\ref{sec:dimfour}
+goes one step further: $\beta_4=1/4$ (Theorem~\ref{thm:beta4}), and a value above $1/4$ certifies
+Schmidt number at least five (Corollary~\ref{cor:dimfour}). No strategy of local
 dimension below twelve with a value above $1/4$ is known \cite{PV10}; in dimension twelve
-Theorem~\ref{thm:chains}(b) gives one with exact data. Ref.~\cite[Appendix~C]{Pauwels} gives a rational
+Ref.~\cite{MghirbiBounds} gives a rational one, of value larger than $1/4+6.4\times10^{-5}$, and
+Theorem~\ref{thm:chains}(b) gives another, of chain type. Ref.~\cite[Appendix~C]{Pauwels} gives a rational
 chain with $29$ Schmidt coefficients and value $1/4+2853/245181820$,
 Ref.~\cite[Lemma~10.2]{Coladangelo} proves that a chain with $46$ has value above $1/4$,
 Ref.~\cite[Remark~7]{Douglas} reports
@@ -215,13 +229,18 @@ rigorous lower bounds above $1/4$ for strategies in local dimensions $24$ and $3
 Ref.~\cite[Section~8]{Mghirbi} gives a rational strategy with value above $1/4$ in local
 dimension $25$.
 
-The proofs are in Sections~\ref{sec:lower} and~\ref{sec:upper}. They rest on
+Theorems~\ref{thm:beta3} and~\ref{thm:single} and Corollary~\ref{cor:schmidt} are proved in
+Sections~\ref{sec:lower} and~\ref{sec:upper}. The proofs rest on
 Lemma~\ref{lem:D}, whose proof is computer-assisted and is described in
 Section~\ref{sec:cert}. Section~\ref{sec:optimal} determines the strategies with value
 $1/4$ in dimension three (Theorem~\ref{thm:optimal}), and Section~\ref{sec:chains} treats
 the chain strategies of Ref.~\cite{PV10} (Theorem~\ref{thm:chains}).
 Section~\ref{sec:gap} proves the bound $1/4$ for strategies with a spectral gap
 (Theorem~\ref{thm:gap}); its proof is by hand and needs only Proposition~\ref{prop:bound}.
+Section~\ref{sec:dimfour} proves $\beta_4=1/4$. This contains Theorem~\ref{thm:beta3} and
+Corollary~\ref{cor:schmidt}, and the proof does not use them; the separate argument for qutrits is
+simpler, and it gives in addition Theorem~\ref{thm:single}, in any dimension, and
+Theorem~\ref{thm:optimal}.
 
 \section{Lower bound}\label{sec:lower}
 
@@ -523,7 +542,7 @@ the type~S squares. The check takes about one second.
 
 The certificate was produced by a separate program, \file{gen\_upper\_cert.py}, which
 bisects the unit square and looks for the multipliers of each square in floating-point
-arithmetic. It shares no code with the verifier, and nothing in the proof depends on it.
+arithmetic. The verifier imports nothing from it, and nothing in the proof depends on it.
 The SHA-256 digest of the certificate file ($26\,638$ bytes) is
 \begin{center}
 \texttt{71df1e3f11852f67a3266198b3c356d4d02dab358dc38173ebd0b33087969fdd}.
@@ -813,7 +832,8 @@ The smallest $k$ with $\beta_k>1/4$ satisfies $4\le k\le12$.
 \end{corollary}
 
 The corollary follows from Theorem~\ref{thm:beta3}, which gives $4\le k$, and from
-part~(b), which gives $k\le12$; part~(a) is not used. Ref.~\cite{PV10}
+part~(b), which gives $k\le12$; part~(a) is not used. Theorem~\ref{thm:beta4} improves the lower
+end to $5\le k$ (Corollary~\ref{cor:dimfour}(b)). Ref.~\cite{PV10}
 observed numerically that the one of its two families of chains that is better in low
 dimension, the one whose last label is $0$ ($c_n=0$ in the notation of Ref.~\cite{PV10}), exceeds the two-qubit value only for $n\ge12$. Part~(a) proves this
 with a margin and for all open chains, that is, for all values of the parameters and for
@@ -1031,7 +1051,8 @@ Proposition~\ref{prop:equality} this strategy on $\mathbb{C}^n\otimes\mathbb{C}^
 six projectors $A_1,A_2,\tfrac12(\one+W_A)$, $B_1,B_2,\tfrac12(\one+W_B)$, has the value
 $1/4$ exactly; it is a value of $\Ibell$, and not only of the bound $\Phi-1$. Whether
 aligned states with cycles and fewer than twelve Schmidt coefficients can exceed $1/4$ is
-not decided here. A local search in floating point for the largest eigenvalue of the matrix
+not decided here, except for at most four coefficients, where Corollary~\ref{cor:dimfour}(a)
+gives the bound $1/4$. A local search in floating point for the largest eigenvalue of the matrix
 that replaces $T$ for a cycle, which is the bound $\Phi-1$ of
 Proposition~\ref{prop:bound}, found no value above $1/4$ for cycles with up to ten vertices
 (program \file{sanity\_numeric.py}). Theorem~\ref{thm:gap} in the next section proves the
@@ -1200,9 +1221,9 @@ $\Ibell\le1/4$. The same holds for Alice.
 
 \emph{Verification.} The proof uses identities between polynomials with coefficients in
 $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt3,\nu)$, and the signs of a few numbers of these
-fields. All of them, and the decimal values quoted in this section, are recomputed in
+fields. All of them, and the decimal values quoted so far in this section, are recomputed in
 exact arithmetic by the program \file{verify\_gap\_theorem.py}. With the option
-\file{--selftest} it confirms that its checks fail when the constants $\sqrt3/4$ and $\nu^2$
+\file{-{}-selftest} it confirms that its checks fail when the constants $\sqrt3/4$ and $\nu^2$
 are replaced by nearby numbers. It does not check the logic of the proof. The program
 \file{gap\_theorem\_check.py} tests the theorem in floating point. For $60$ random pairs
 $B_1,B_2$ with $\operatorname{gap}(Z_B)\ge\cos\vartheta_0$ on spaces of dimension at most
@@ -1278,11 +1299,455 @@ cells at most $5/4$ down to about $0.76$ in place of $\cos\vartheta_0$ in~(b) an
 down to about $0.52$ in place of $\cos\vartheta_1$ in the second statement of~(a). A grid
 contains only finitely many labels, so these two numbers are indications and not bounds.
 
+\section{Local dimension four}\label{sec:dimfour}
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:beta4}
+$\beta_4=1/4$. In particular $\beta_4=\beta_3=\beta_2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:dimfour}
+\begin{itemize}
+\item[(a)] Let $\rho$ be a state of Schmidt number at most four on $\HA\otimes\HB$, with $\HA$
+and $\HB$ of arbitrary finite dimension. Then $\Ibell\le1/4$ for all choices of the six
+measurements. Consequently a value $\Ibell>1/4$ certifies that the state has Schmidt number
+at least five, and in particular that both local dimensions are at least five.
+\item[(b)] The smallest $k$ with $\beta_k>1/4$ satisfies $5\le k\le12$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(a) is deduced from Theorem~\ref{thm:beta4} as Corollary~\ref{cor:schmidt} from
+Theorem~\ref{thm:beta3}: by linearity it is enough to consider a pure state of Schmidt rank at
+most four, and the compressions of the six operators to the supports of its reduced states,
+whose dimensions are at most four, form a strategy with the same value. In~(b) the bound
+$5\le k$ is Theorem~\ref{thm:beta4} and the bound $k\le12$ is Theorem~\ref{thm:chains}(b).
+\end{proof}
+
+The lower bound $\beta_4\ge1/4$ is the strategy \eqref{eq:strategy}. For the upper bound
+Proposition~\ref{prop:bound} is not sufficient. In dimension four a party can have two pairs
+with different parameters, and for some labels every choice of the multipliers then leaves a
+cell above $5/4$. In the example of Section~\ref{sec:discussion}, equality in \eqref{eq:Phi} for the
+two pairs of Alice would require that $W_B$ maps the same basis vector of Bob, the one with the label
+$-b$, to a unit vector along the basis vector with the label $b$ and to a unit vector along the one
+with the label $0$. The information that Proposition~\ref{prop:bound} loses is in the operators $W_A$ and
+$W_B$, which it replaces by their norms. In this section we keep the operator $W$ of one party. It turns
+out that a single number is enough, the modulus of the matrix element of $W$ between the two vectors of
+the pair whose parameter is close to $a_*=\sqrt3/2$. There remains one region of the parameters, in which
+both parties have two pairs, and there Proposition~\ref{prop:bound} is sufficient.
+
+\subsection{A bound that keeps the third observable of one party}
+
+Let $A_1,A_2$ be projectors on a finite-dimensional space $\HA$, with the canonical basis
+$(e_i)$ and the labels $u_i$ of Lemma~\ref{lem:basis}. We call \emph{admissible weights} the
+numbers $\alpha_i$ of \eqref{eq:weights}, for any choice of the multipliers $t>0$: for a pair,
+$\alpha_i$ and $\alpha_{i'}$ are positive numbers with the product $(1-u_i^2)/4$, and
+$\alpha_i=(1-|u_i|)/2$ for a singleton. For $-1\le v\le1$ put
+\begin{equation}\label{eq:Dv}
+ D_i(v)=\tfrac54-\alpha_i-w(u_i,v)
+       =\tfrac54-\alpha_i-\tfrac12u_i-v\bigl(u_i-\tfrac12\bigr),
+\end{equation}
+which is an affine function of $v$, and let $D(v)$ be the operator on $\HA$ with
+$D(v)e_i=D_i(v)e_i$. For $0\le b\le1$ let $s_b=\sqrt{1-b^2}$ as before and
+\begin{equation}\label{eq:Kb}
+ K_b=\begin{pmatrix}D(b)&-\tfrac12s_b\,W_A\\[3pt]-\tfrac12s_b\,W_A&D(-b)\end{pmatrix}
+ \qquad\text{on }\HA\oplus\HA .
+\end{equation}
+
+\begin{lemma}\label{lem:onesided}
+Let $A_1,A_2$ be projectors, $0\le A_3\le\one$, and let $(\alpha_i)$ be admissible weights. If
+$K_b\ge0$ for every $b\in[0,1]$, then $\Ibell\le1/4$ for every finite-dimensional space $\HB$,
+every state on $\HA\otimes\HB$ and all measurements of Bob.
+\end{lemma}
+
+\begin{proof}
+With the operators of Alice fixed, the value is affine in each operator of Bob and in the state. So, as in
+Section~\ref{sec:reductions}, it is enough to consider a unit vector $\ket\psi$ and
+projectors $B_1,B_2,B_3$. In the proof of Proposition~\ref{prop:bound} the term
+$\tfrac12\mean{X_AW_B}$ is bounded by $\sum_i\alpha_iR_i$, and only $\|W_B\|\le1$ is used. If
+$\alpha$ is the operator with $\alpha e_i=\alpha_ie_i$, this sum is $\mean{\alpha}$, and
+\eqref{eq:identity} gives
+\begin{equation}\label{eq:F}
+ \tfrac14-\Ibell\;\ge\;\bra\psi F\ket\psi,\qquad
+ F=\bigl(\tfrac54-\alpha-\tfrac12Z_A\bigr)\otimes\one-\bigl(Z_A-\tfrac12\bigr)\otimes Z_B
+   -\tfrac12W_A\otimes X_B .
+\end{equation}
+Let $(f_j)$ and $(v_j)$ be the canonical basis and the labels of $(Z_B,X_B)$ and write
+$\ket\psi=\sum_j\chi_j\otimes f_j$. Then $\bra\psi F\ket\psi$ is a sum of one term for each pair and
+each singleton of Bob. A pair $\{j,j'\}$ with $v_j=b>0$ gives
+\begin{equation*}
+ \langle\chi_j|D(b)\chi_j\rangle+\langle\chi_{j'}|D(-b)\chi_{j'}\rangle
+ -s_b\operatorname{Re}\langle\chi_j|W_A\chi_{j'}\rangle ,
+\end{equation*}
+the value of the quadratic form of $K_b$ on $(\chi_j,\chi_{j'})$. A singleton with the label
+$\pm1$ gives $\langle\chi_j|D(\pm1)\chi_j\rangle$, the value of the form of $K_1$ on $(\chi_j,0)$ or
+$(0,\chi_j)$. A singleton with the label $0$ and $X_Bf_j=x_jf_j$, $x_j=\pm1$, gives
+$\langle\chi_j|D(0)\chi_j\rangle-\tfrac12x_j\langle\chi_j|W_A\chi_j\rangle$, the value of the form of
+$K_0$ on $(\chi_j,x_j\chi_j)/\sqrt2$. All these terms are non-negative.
+\end{proof}
+
+The weights have to be the same for all $b$, but they may depend on all that belongs to Alice, including
+$A_3$. The lemma holds also with the roles of the parties exchanged. Indeed the value
+\eqref{eq:I} does not change if the two parties are exchanged and $(A_1,A_2,A_3)$,
+$(B_1,B_2,B_3)$ become $(\one-B_2,\one-B_1,B_3)$, $(\one-A_2,\one-A_1,A_3)$: this replaces
+$(Z_A,X_A,W_A)$ by $(-Z_B,X_B,W_B)$ and $(Z_B,X_B,W_B)$ by $(-Z_A,X_A,W_A)$, and the right-hand side of
+\eqref{eq:identity} is invariant. The parameters of the pairs of a party do not change.
+
+\begin{lemma}\label{lem:plain}
+Suppose that $D_i>0$ on $[-1,1]$ for every $i$, and that $D_i(b)\,D_j(-b)\ge\tfrac14s_b^2$ for all $i,j$ and all
+$b\in[0,1]$. Then $K_b\ge0$ for every $b\in[0,1]$, whatever $A_3$ is.
+\end{lemma}
+
+\begin{proof}
+Fix $b$ and let $\mu=\min_iD_i(b)>0$ and $\nu=\min_jD_j(-b)>0$, so that $\mu\nu\ge\tfrac14s_b^2$. Since
+$\|W_A\|\le1$, the form of $K_b$ on $(x,y)$ is at least
+$\mu\|x\|^2+\nu\|y\|^2-s_b\|x\|\|y\|$, and this is at least $(2\sqrt{\mu\nu}-s_b)\|x\|\|y\|\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:refined}
+Let $A_3$ be a projector, let $e_+\ne e_-$ be two vectors of the canonical basis of Alice and let
+$D_+$, $D_-$ be the functions \eqref{eq:Dv} that belong to them. Put
+$\varepsilon=1-|\langle e_+|W_Ae_-\rangle|^2$ and, for a given $b\in[0,1]$,
+\begin{equation}\label{eq:PQMN}
+ P=D_+(b),\qquad Q=D_-(-b),\qquad M=\min_{e_i\ne e_+}D_i(b),\qquad N=\min_{e_j\ne e_-}D_j(-b).
+\end{equation}
+If $M,N>0$, $MN\ge\tfrac14s_b^2$ and
+\begin{equation}\label{eq:Theta}
+ \Theta=\begin{pmatrix}P&0&-\tfrac12s_b\sqrt{1-\varepsilon}&-\tfrac12s_b\sqrt\varepsilon\\
+ 0&M&\tfrac12s_b\sqrt\varepsilon&-\tfrac12s_b\sqrt{1-\varepsilon}\\
+ -\tfrac12s_b\sqrt{1-\varepsilon}&\tfrac12s_b\sqrt\varepsilon&Q&0\\
+ -\tfrac12s_b\sqrt\varepsilon&-\tfrac12s_b\sqrt{1-\varepsilon}&0&N\end{pmatrix}\;\ge\;0,
+\end{equation}
+then $K_b\ge0$. The same conclusion holds if $P,Q,M,N$ are replaced in these conditions by smaller numbers.
+\end{lemma}
+
+\begin{proof}
+Since $A_3$ is a projector, $W_A$ is unitary. Consider its matrix in the canonical basis, with
+the row of $e_+$ and the column of $e_-$ in the first place. The entry in the corner has modulus
+$\sqrt{1-\varepsilon}$, so the rest of the first row and the rest of the first column have norm
+$\sqrt\varepsilon$. By a phase factor on the first row and unitary transformations of the other
+rows and of the other columns, the first row becomes $(\sqrt{1-\varepsilon},\sqrt\varepsilon,0,\dots,0)$
+and the first column becomes $(\sqrt{1-\varepsilon},-\sqrt\varepsilon,0,\dots,0)^{\mathsf T}$. If
+$\varepsilon>0$, the orthogonality of the first column to the others and of the first row to the others gives the
+entry $\sqrt{1-\varepsilon}$ in the second place of the diagonal and zeros in the rest of the second row and of the
+second column. In every case the matrix is now $\bigl(\begin{smallmatrix}\sqrt{1-\varepsilon}&\sqrt\varepsilon\\
+-\sqrt\varepsilon&\sqrt{1-\varepsilon}\end{smallmatrix}\bigr)\oplus U$ with a unitary $U$ (for
+$\varepsilon=0$ after a further transformation of the rows other than the first), and a last
+transformation of the rows gives $U=\one$. The transformations of the rows act
+on the first summand of $\HA\oplus\HA$ and fix the line of $e_+$; those of the columns act on the
+second summand and fix the line of $e_-$. They commute with the operator that is $P$ on $e_+$ and
+$M$ on the other basis vectors, which is at most $D(b)$, and with the operator that is $Q$ on
+$e_-$ and $N$ on the others, which is at most $D(-b)$. Hence $K_b$ is, up to a unitary
+conjugation, at least the direct sum of $\Theta$ and of $\dim\HA-2$ copies of
+$\bigl(\begin{smallmatrix}M&-s_b/2\\-s_b/2&N\end{smallmatrix}\bigr)$, and these matrices are
+non-negative. Smaller numbers $P,Q,M,N$ make all of them smaller.
+\end{proof}
+
+Expanding the determinant one finds
+\begin{equation}\label{eq:detTheta}
+ \det\Theta=\bigl(PQ-\tfrac14s_b^2\bigr)\bigl(MN-\tfrac14s_b^2\bigr)
+            +\tfrac14s_b^2\,\varepsilon\,(N-Q)(M-P).
+\end{equation}
+
+\begin{lemma}\label{lem:det}
+Let $\varepsilon\in[0,1]$ and let $P,Q,M,N$ be continuous functions of $b\in[0,1]$ with $M,N>0$ and
+$\det\Theta>0$ for all $b\in[0,1]$, and with $P(1)>0$. Then $\Theta$ is positive definite for every $b\in[0,1]$.
+\end{lemma}
+
+\begin{proof}
+At $b=1$ the matrix is diagonal with the entries $P,M,Q,N$, and its determinant is positive, so
+$Q(1)>0$ and $\Theta$ is positive definite. The eigenvalues of $\Theta$ are continuous functions of
+$b$, and none of them vanishes on $[0,1]$.
+\end{proof}
+
+\subsection{Weights for a pair with a parameter close to \texorpdfstring{$a_*$}{a*}}\label{sec:near}
+
+For $0\le x\le1$ put
+\begin{equation}\label{eq:Hpm}
+ H_\pm(x)=\frac58\pm\frac{\sqrt3}4-\frac{x^2}2\mp\frac x2 .
+\end{equation}
+For $x>0$ these are the values $H(x)$ and $H(-x)$ of the function \eqref{eq:H}. So by \eqref{eq:I1} and
+\eqref{eq:I2}, and by continuity where a variable is $0$ or $1$,
+\begin{align}
+ w(x,b)+H_+(x)+H_-(b)&=w(-x,-b)+H_-(x)+H_+(b)=\tfrac54-\tfrac12(x-b)^2,\label{eq:J1}\\
+ H_+(b)\,H_-(b)-\tfrac14s_b^2&=g(b):=\tfrac14(b-a_*)^2\bigl((b+a_*)^2-1\bigr),\label{eq:J2}
+\end{align}
+and $g(b)\ge0$ for $b\ge1-a_*$, where $1-a_*<0.134$. Let
+\begin{equation*}
+ \mathcal S=\bigl[\tfrac{21}{25},\tfrac{23}{25}\bigr],
+\end{equation*}
+an interval that contains $a_*$. Suppose that Alice has a pair with a parameter
+$a_2\in\mathcal S$, let $e_+$ and $e_-$ be its vectors with the labels $a_2$ and $-a_2$, and let $\varepsilon$ be
+as in Lemma~\ref{lem:refined}. For a number $c\ge0$ with $H_+(a_2)-c\,\varepsilon>0$ take the weights
+\begin{equation}\label{eq:starweights}
+ \alpha(a_2)=H_+(a_2)-c\,\varepsilon,\qquad
+ \alpha(-a_2)=\frac{1-a_2^2}{4\,\alpha(a_2)} .
+\end{equation}
+They are admissible, and they depend on $W_A$ through $\varepsilon$. By \eqref{eq:J1},
+\begin{equation*}
+ P=H_-(b)+\tfrac12(a_2-b)^2+c\,\varepsilon .
+\end{equation*}
+By \eqref{eq:J2}, $\tfrac14(1-a_2^2)\le H_+(a_2)H_-(a_2)$, hence
+\begin{equation}\label{eq:h}
+ \alpha(-a_2)\le\frac{H_+(a_2)H_-(a_2)}{H_+(a_2)-c\,\varepsilon}\le H_-(a_2)+h\,c\,\varepsilon
+ \qquad\text{for every}\quad h\ge\frac{H_-(a_2)}{H_+(a_2)-c\,\varepsilon},
+\end{equation}
+and \eqref{eq:J1} gives
+\begin{equation*}
+ Q\ge H_+(b)+\tfrac12(a_2-b)^2-h\,c\,\varepsilon .
+\end{equation*}
+
+Let now $a_2$ vary in an interval $[a_-,a_+]\subset\mathcal S$ and $\varepsilon$ in
+$[\varepsilon_-,\varepsilon_+]\subset[0,1]$. Fix $c\ge0$ and $h$ such that $H_+(a_2)-c\,\varepsilon>0$ and the
+condition on $h$ in \eqref{eq:h} hold for all these values. Put $\Delta(b)=\tfrac12(a_--b)^2$ for
+$b\le a_-$ and $\Delta(b)=0$ for $b\ge a_-$. This is a lower bound of $\tfrac12(a_2-b)^2$, so $P\ge
+P_0+c\,\varepsilon$ and $Q\ge Q_0-h\,c\,\varepsilon$ with
+\begin{equation*}
+ P_0=H_-(b)+\Delta(b),\qquad Q_0=H_+(b)+\Delta(b).
+\end{equation*}
+Let $M$ and $N$ from now on be positive continuous functions of $b$ that are lower bounds of the two minima in
+\eqref{eq:PQMN} for all these values of $a_2$ and $\varepsilon$, and put
+\begin{equation*}
+ G=P_0Q_0-\tfrac14s_b^2,\qquad J=MN-\tfrac14s_b^2 .
+\end{equation*}
+With $P$ and $Q$ replaced by the smaller numbers $P_0+c\,\varepsilon$ and $Q_0-h\,c\,\varepsilon$,
+\eqref{eq:detTheta} becomes
+\begin{equation}\label{eq:detE}
+\begin{gathered}
+ \det\Theta=G\,J+\varepsilon\,E(\varepsilon),\\
+ E(\varepsilon)=c\,(Q_0-h\,P_0-h\,c\,\varepsilon)\,J
+   +\tfrac14s_b^2\,(N-Q_0+h\,c\,\varepsilon)(M-P_0-c\,\varepsilon).
+\end{gathered}
+\end{equation}
+
+\emph{$G\ge0$ on $[0,1]$.} Since $H_+(b)+H_-(b)=\tfrac54-b^2$, \eqref{eq:J2} gives
+$G=\Delta\,(\tfrac54-b^2+\Delta)+g(b)$. For $b\ge1-a_*$ both terms are non-negative. For
+$b<1-a_*<0.134$ we have $\Delta\ge\tfrac12(0.84-0.134)^2>0.249$, so the first term is larger than
+$0.3$, while $g(b)\ge-\tfrac14\cdot\tfrac34\cdot\tfrac14>-0.05$.
+
+\emph{Reduction to two values of $\varepsilon$.} The coefficient of $\varepsilon^2$ in $E$ is
+$-\tfrac14s_b^2hc^2\le0$, so $E$ is concave and
+$E(\varepsilon)\ge\min\{E(\varepsilon_-),E(\varepsilon_+)\}$ on $[\varepsilon_-,\varepsilon_+]$. If, for
+some $b$, $J>0$ and
+\begin{equation}\label{eq:twoeps}
+ G\,J+\varepsilon_+E(\varepsilon_-)>0,\qquad G\,J+\varepsilon_+E(\varepsilon_+)>0,
+\end{equation}
+then for all $\varepsilon\in[\varepsilon_-,\varepsilon_+]$ with $\varepsilon>0$
+\begin{equation*}
+ \det\Theta\;\ge\;\Bigl(1-\frac\varepsilon{\varepsilon_+}\Bigr)G\,J
+  +\frac\varepsilon{\varepsilon_+}\Bigl(G\,J+\varepsilon_+\min\{E(\varepsilon_-),E(\varepsilon_+)\}\Bigr)\;>\;0 .
+\end{equation*}
+The inequalities \eqref{eq:twoeps} are strict also at $a_2=b=a_*$, $\varepsilon=0$, where
+$\det\Theta=0$: there $G=0$, and \eqref{eq:twoeps} asks for $E>0$.
+
+\emph{Conclusion.} Suppose that $M,N>0$, $J>0$ and \eqref{eq:twoeps} hold for all $b\in[0,1]$. Let
+$\varepsilon\in[\varepsilon_-,\varepsilon_+]$. If $\varepsilon>0$, Lemma~\ref{lem:det} applies, because
+$P_0(1)+c\,\varepsilon\ge H_-(1)=\tfrac58-\tfrac{\sqrt3}4>0$, and $\Theta$ is positive definite for every $b$. If
+$\varepsilon=\varepsilon_-=0$, then $\Theta$ is the limit of the positive definite matrices with the same $b$ and
+$\varepsilon\downarrow0$, hence $\Theta\ge0$. In both cases Lemma~\ref{lem:refined} gives $K_b\ge0$ for every
+$b\in[0,1]$, for all $a_2\in[a_-,a_+]$.
+
+\subsection{The finite statement and the proof of Theorem~\ref{thm:beta4}}
+
+The inequalities that are proved by computer are collected in Lemma~\ref{lem:certfour}. Its last part
+concerns two pairs for each party. Let $a_1,b_1\in[\frac{51}{100},\frac{157}{200}]$ and
+$a_2,b_2\in\mathcal S$, and for $t,r>0$ put
+\begin{equation}\label{eq:firstpairs}
+ \alpha(a_1)=\tfrac12s_{a_1}t,\qquad \alpha(-a_1)=\frac{s_{a_1}}{2t},\qquad
+ \gamma(-b_1)=\tfrac12s_{b_1}r,\qquad \gamma(b_1)=\frac{s_{b_1}}{2r}.
+\end{equation}
+These are the weights \eqref{eq:weights}; for Bob $r$ is the inverse of the multiplier used there.
+The inequalities are
+\begin{gather}
+\begin{aligned}
+ \alpha(a_1)&\le H_+(a_1)+\min\bigl\{\tfrac12(b_2-a_1)^2,\;\tfrac12(b_2+a_1)^2-\tfrac{\sqrt3}2\bigr\},\\
+ \alpha(-a_1)&\le H_-(a_1)+\tfrac12(b_2-a_1)^2,
+\end{aligned}\label{eq:lima}\\[4pt]
+\begin{aligned}
+ \gamma(-b_1)&\le H_+(b_1)+\min\bigl\{\tfrac12(a_2-b_1)^2,\;\tfrac12(a_2+b_1)^2-\tfrac{\sqrt3}2\bigr\},\\
+ \gamma(b_1)&\le H_-(b_1)+\tfrac12(a_2-b_1)^2,
+\end{aligned}\label{eq:limb}
+\end{gather}
+and
+\begin{equation}\label{eq:limc}
+ w(u,v)+\alpha(u)+\gamma(v)\le\tfrac54\qquad\text{for }u=\pm a_1\text{ and }v=\pm b_1 .
+\end{equation}
+
+\begin{lemma}\label{lem:certfour}
+\begin{itemize}
+\item[(a)] For every $a\in[0,\frac{21}{25}]\cup[\frac{23}{25},1]$ there is $t>0$ such that the
+functions $D_i$ of the five labels and weights in $\rows_a(t)$, see \eqref{eq:rows}, satisfy the
+hypothesis of Lemma~\ref{lem:plain}.
+\item[(b)] For every $a_1\in[0,\frac{157}{200}]$ and every
+$a_2\in[0,\frac{21}{25}]\cup[\frac{23}{25},1]$ there are $t_1,t_2>0$ such that the functions $D_i$ of
+the labels $a_1,-a_1$, with the weights $\tfrac12s_{a_1}t_1$, $s_{a_1}/(2t_1)$, and
+$a_2,-a_2$, with the weights $\tfrac12s_{a_2}t_2$, $s_{a_2}/(2t_2)$, satisfy the hypothesis of Lemma~\ref{lem:plain}.
+\item[(c)] For every $a_2\in\mathcal S$ and every $\varepsilon\in[0,1]$ there is $c\ge0$ with
+$H_+(a_2)>c\,\varepsilon$ such that, for every $b\in[0,1]$, the conditions $M,N>0$, $MN\ge\tfrac14s_b^2$ and $\Theta\ge0$ of
+Lemma~\ref{lem:refined} hold for the labels $\pm a_2$, with the weights
+\eqref{eq:starweights}, and $0,1,-1$, with the weights $\tfrac12,0,0$, when $e_\pm$ are the vectors
+with the labels $\pm a_2$.
+\item[(d)] For every $a_1\in[0,\frac{51}{100}]$, every $a_2\in\mathcal S$ and every
+$\varepsilon\in[0,1]$ there are $c\ge0$ with $H_+(a_2)>c\,\varepsilon$ and $t_1>0$ such that the same holds for the labels
+$\pm a_2$, with the weights \eqref{eq:starweights}, and $a_1,-a_1$, with the weights
+$\tfrac12s_{a_1}t_1$, $s_{a_1}/(2t_1)$.
+\item[(e)] For all $a_1,b_1\in[\frac{51}{100},\frac{157}{200}]$ there are $t,r>0$ such that
+\eqref{eq:lima}, \eqref{eq:limb} and \eqref{eq:limc} hold for all $a_2,b_2\in\mathcal S$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beta4}]
+It remains to prove $\beta_4\le1/4$. By Section~\ref{sec:reductions} it is enough to consider projectors and a pure state, and we may assume
+$\dim\HA=\dim\HB=4$, because smaller spaces can be enlarged and the operators and the state extended by
+zero. A party then has two pairs, or one pair and two singletons, or four singletons. If it has two pairs we denote their
+parameters by $a_1\le a_2$ for Alice and by $b_1\le b_2$ for Bob.
+
+\emph{One party is not exceptional.} We call a party exceptional if it has two pairs, the
+smaller parameter lies in $(\frac{51}{100},\frac{157}{200})$ and the larger one in the interior of
+$\mathcal S$. Suppose that one party is not exceptional; by the exchange symmetry we may
+assume that it is Alice. Then one of the following cases occurs, and in each of them
+$\Ibell\le1/4$, whatever Bob does.
+\begin{itemize}
+\item[(i)] \emph{No pair, or one pair with a parameter $a$ outside the interior of $\mathcal S$.} The labels of
+Alice are in $\{a,-a,0,1,-1\}$, with any $a$ outside the interior of $\mathcal S$ if there is no pair. Lemma~\ref{lem:certfour}(a) gives
+weights to which Lemma~\ref{lem:plain} applies, and Lemma~\ref{lem:onesided} gives the bound.
+\item[(ii)] \emph{One pair with a parameter in $\mathcal S$.} Call this parameter $a_2$, let
+$e_\pm$ be the vectors of the pair and take $\varepsilon$ from Lemma~\ref{lem:refined} and $c$ from
+Lemma~\ref{lem:certfour}(c). The other two labels are in $\{0,1,-1\}$, so the minima $M$ and $N$ are not smaller than those of
+Lemma~\ref{lem:certfour}(c), where all three labels occur. By the last sentence of Lemma~\ref{lem:refined},
+$K_b\ge0$ for all $b\in[0,1]$, and Lemma~\ref{lem:onesided} applies.
+\item[(iii)] \emph{Two pairs with $a_1\ge\frac{157}{200}$.} The eigenvalues of $Z_A$ are $\pm a_1$ and $\pm a_2$, and
+$(\frac{157}{200})^2>\frac{\sqrt3}2-\frac14=\cos^2\vartheta_0$. So
+$\operatorname{gap}(Z_A)\ge\cos\vartheta_0$, and Theorem~\ref{thm:gap}(c) gives the bound.
+\item[(iv)] \emph{Two pairs with $a_1\le\frac{157}{200}$ and $a_2$ outside the interior of
+$\mathcal S$.} This is case~(i) with Lemma~\ref{lem:certfour}(b) in place of~(a).
+\item[(v)] \emph{Two pairs with $a_1\le\frac{51}{100}$ and $a_2\in\mathcal S$.} This is case~(ii)
+with Lemma~\ref{lem:certfour}(d) in place of~(c); here the labels are exactly those of the lemma.
+\end{itemize}
+
+\emph{Both parties are exceptional.} Then $a_1,b_1\in[\frac{51}{100},\frac{157}{200}]$ and
+$a_2,b_2\in\mathcal S$, and Proposition~\ref{prop:bound} is sufficient. Give the second pairs the multipliers of
+the proof of Theorem~\ref{thm:gap}; since $a_2,b_2>1-a_*$, \eqref{eq:wH} says that the weights at $u=\pm a_2$ are at most $H(u)$ and those at $v=\pm b_2$ at most $H(-v)$. Give the first
+pairs the weights \eqref{eq:firstpairs}, with $t,r$ from Lemma~\ref{lem:certfour}(e). We show that the sixteen
+cells of \eqref{eq:dual} are at most $5/4$.
+\begin{itemize}
+\item[(1)] $u=\pm a_2$, $v=\pm b_2$. By \eqref{eq:I1} the cell is at most $5/4$ for equal signs and at most
+$\tfrac54-\tfrac{\sqrt3}2$ for $u<0<v$. For $v<0<u$ it is at most $\tfrac54-\tfrac12(a_2+b_2)^2+\tfrac{\sqrt3}2$, and
+$(a_2+b_2)^2\ge(\frac{42}{25})^2>\sqrt3$.
+\item[(2)] $u=\pm a_1$, $v=\pm b_2$. By \eqref{eq:I1} the cell is at most $5/4$ if
+$\alpha(u)\le H(u)+\tfrac12(u-v)^2-\tfrac{\sqrt3}4(\operatorname{sgn}u-\operatorname{sgn}v)$. For $u=a_1$ and the two signs
+of $v$ this is the first inequality in \eqref{eq:lima}, and for $u=-a_1$, $v=-b_2$ it is the second. For $u=-a_1$,
+$v=b_2$ it is weaker than the second.
+\item[(3)] $u=\pm a_2$, $v=\pm b_1$. Since $w(u,v)=w(-v,-u)$, this is~(2) with $b_1,a_2$ in place of $a_1,b_2$ and the
+weights $\gamma(\mp b_1)$ in place of $\alpha(\pm a_1)$, so that \eqref{eq:limb} takes the place of
+\eqref{eq:lima}.
+\item[(4)] $u=\pm a_1$, $v=\pm b_1$. This is \eqref{eq:limc}.
+\end{itemize}
+By Proposition~\ref{prop:bound}, $1+\Ibell\le5/4$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Lemma~\ref{lem:certfour}}{Proof of Lemma 21}: the third certificate}
+
+The file \file{upper\_bound\_d4.json} contains seven binary trees, listed in Table~\ref{tab:certfour}. The
+root of a tree is a box of parameters, and an inner node halves its box along one of the coordinates.
+So the leaves of a tree are closed boxes that cover the root box, by construction. Each leaf carries the
+numbers $t$, $t_1$, $t_2$, $r$ or $c$ that are used on its whole box. In the file an inner node is a list
+$[-1-i,\,\text{lower half},\,\text{upper half}]$, where $i=0,1,2$ is the position of the halved coordinate,
+and a leaf is the list of its numbers in the order of the table, stored as integers in
+units of $1/1024$ for the multipliers and of $1/4096$ for $c$. The entry \file{plain1} is the list of its two
+trees, in the order of the table. The root boxes are not in the file; they are
+fixed in the verifier, and so are the units. The program \file{verify\_d4\_cert.py} checks for every
+leaf finitely many inequalities, described below, which imply the statement of the lemma for all parameters in the
+box. It uses only integers, rational numbers and numbers $x+y\sqrt3$ with rational $x,y$, whose signs
+it decides by comparing $x^2$ with $3y^2$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lllll}
+\hline
+part & name in the file & root boxes & leaf & leaves\\
+\hline
+\rule{0pt}{2.7ex}(a) & \file{plain1} & $a\in[0,\frac{21}{25}]$; $a\in[\frac{23}{25},1]$ & $t$ & $37$; $8$\\[2pt]
+(b) & \file{plain2a}; \file{plain2b} & $(a_1,a_2)\in[0,\frac{157}{200}]\times[0,\frac{21}{25}]$; $[0,\frac{157}{200}]\times[\frac{23}{25},1]$ & $t_1,t_2$ & $6910$; $1404$\\[2pt]
+(c) & \file{star1} & $(a_2,\varepsilon)\in\mathcal S\times[0,1]$ & $c$ & $3$\\[2pt]
+(d) & \file{star2} & $(a_1,a_2,\varepsilon)\in[0,\frac{51}{100}]\times\mathcal S\times[0,1]$ & $t_1,c$ & $303$\\[2pt]
+(e) & \file{both} & $(a_1,b_1)\in[\frac{51}{100},\frac{157}{200}]^2$ & $t,r$ & $324$\\[2pt]
+\hline
+\end{tabular}
+\caption{The seven trees of the certificate of Lemma~\ref{lem:certfour}, with $8989$ leaves in all.}
+\label{tab:certfour}
+\end{table}
+
+\emph{Bounds for the functions $D_i$.} On a box the label $u$ of $D_i$ varies in an interval. The weight is replaced by an upper bound,
+in which $s_a$ is bounded by a rational number not smaller than its value at the left end of the interval
+of $a$. For a fixed weight, $D_i(v)$ is affine in $u$, so it is not smaller than the smaller one of its values at the two ends of the interval. Every
+$D_i$ is therefore bounded from below on $[-1,1]$, for all parameters in the box, by the minimum of two affine
+functions of $v$ with rational coefficients; for the labels $0,1,-1$ one function is enough.
+
+\emph{Parts (a) and (b).} It is enough that $f>0$ on $[-1,1]$ and $f(b)f'(-b)\ge\tfrac14(1-b^2)$ on $[0,1]$ for
+all choices of $f$ and $f'$ among these affine functions. The first condition is checked at the points $\pm1$. The
+second one is a quadratic inequality in $b$ with rational coefficients and is decided exactly, as in
+Section~\ref{sec:chains}.
+
+\emph{Parts (c) and (d).} A box has $a_2\in[a_-,a_+]$ and $\varepsilon\in[\varepsilon_-,\varepsilon_+]$. The program checks
+$H_+(a_+)-c\,\varepsilon_+>0$ and takes for $h$ a rational number not smaller than
+$H_-(a_-)/(H_+(a_+)-c\,\varepsilon_+)$. Both $H_\pm$ are decreasing on $[\frac12,1]$, so \eqref{eq:h} holds on
+the whole box. The functions $M$ and $N$ of Section~\ref{sec:near} are minima of affine functions of $b$: those just described for the
+labels $\pm a_1$ or $0,1,-1$, at $v=b$ for $M$ and at $v=-b$ for $N$; for the label $-a_2$, in $M$, the function
+\begin{equation*}
+ \tfrac54-H_-(a_-)-h\,c\,\varepsilon_++\tfrac12a_-+b\,\bigl(a_-+\tfrac12\bigr),
+\end{equation*}
+by \eqref{eq:h}; and for the label $a_2$, in $N$, the function
+$\tfrac58-\tfrac{\sqrt3}4+\tfrac12a_-^2+b\,(a_--\tfrac12)$. The last one is a lower bound because
+$\alpha(a_2)\le H_+(a_2)$ gives $D_+(-b)\ge\tfrac58-\tfrac{\sqrt3}4+\tfrac12a_2^2+b\,(a_2-\tfrac12)$, which
+increases with $a_2$. In these two functions the program replaces $\sqrt3$ by a rational bound that makes them smaller.
+
+The intervals $[0,a_-]$ and $[a_-,1]$ are treated separately, because $\Delta$ is a polynomial on each of them. On
+each interval the program first drops functions of $M$ and of $N$ that are nowhere smaller than one that it
+keeps, which does not change the minima. For every choice of one of the remaining functions of $M$ and one of the
+remaining functions of $N$ it proves that both are positive and that $J>0$ and \eqref{eq:twoeps} hold on the
+interval with these functions in place of $M$ and $N$. This is enough, because at each $b$ the two minima are
+attained by one such choice. The last two conditions are positivity statements for polynomials in $b$, of degree
+at most two and at most six, with coefficients of the form $x+y\sqrt3$. A polynomial is positive on a closed interval if its
+coefficients in the Bernstein basis of the interval are positive; the program computes them exactly, and
+halves the interval if they are not all positive. By the conclusion of Section~\ref{sec:near}, parts~(c) and~(d) follow.
+
+\emph{Part (e).} On a box $a_1\in[p,q]$, $b_1\in[p',q']$ the weights are bounded from above as before. The right-hand sides
+of \eqref{eq:lima} are bounded from below with $b_2-a_1\ge\frac{21}{25}-q>0$, $b_2+a_1\ge\frac{21}{25}+p$, $H_+(a_1)\ge H_+(q)$ and
+$H_-(a_1)\ge\min\{H_-(p),H_-(q)\}$, since $H_+$ is decreasing and $H_-$ is concave; those of \eqref{eq:limb} in the same way. In
+\eqref{eq:limc} the maximum of $w$ over the box is attained at a corner.
+
+\emph{Result.} All $8989$ leaves pass. The check takes about fifteen seconds. The SHA-256 digest of
+the certificate file ($150\,742$ bytes) is
+\begin{center}
+\texttt{da7019ee66e275264a14398f9f0be064a23ca631cd5c5f4f33f125428e8457a0}.
+\end{center}
+The certificate was produced by a separate program, \file{gen\_d4\_cert.py}, which looks for the numbers of each leaf
+in floating point; the verifier imports nothing from it. As a check that plays no role in the proof, the
+program \file{attack\_d4.py} minimises in floating point the smallest eigenvalue of $K_b$ for two pairs, with the
+weights of parts~(b) and~(d) of the certificate, over $W_A$ and $b$; it starts from random parameters and
+varies them only in the region of part~(d). It finds no negative value; the smallest one,
+$9\times10^{-10}$, is found next to the point $a_2=b=a_*$, $\varepsilon=0$, where $K_b$ is singular.
+
+\subsection{What the proof does not give}
+
+\emph{Dimension five.} The dimension enters through the list of cases: in dimension four a party
+with two pairs has no singleton. In dimension five it can have in addition a singleton with the label $0$. If
+both parties are then exceptional, their labels can contain those of the example of Section~\ref{sec:discussion}, for which
+Proposition~\ref{prop:bound} does not give the bound. So the equality $\beta_5=1/4$ does not follow from this
+section.
+
+\emph{Cases of equality.} Theorem~\ref{thm:optimal} determines the strategies with value $1/4$ in dimension at most
+three. The proof above does not follow the cases of equality, and we have not studied the
+strategies with value $1/4$ in dimension four.
+
 \section{Discussion}\label{sec:discussion}
 
 \emph{Two angles.} As soon as one party has two pairs with different parameters, which
 requires local dimension four, Lemma~\ref{lem:D} has no analogue, even if the other party
-has dimension three. Take for Alice two pairs with $a_1=0.87338$ and $a_2=0.65157$, and for
+has dimension three. Take for Alice two pairs with $a_1=0.87338$ and $a_2=0.65157$ (here
+$a_1>a_2$, unlike in Section~\ref{sec:dimfour}), and for
 Bob one pair with $b=0.8683$ and one singleton with label $0$; these label sets fit
 $\mathbb{C}^4\otimes\mathbb{C}^3$. For the probability matrix with the four non-zero entries
 \begin{equation*}
@@ -1299,11 +1764,10 @@ and $C_j$ of the vectors $\varphi_i$ and $\chi_j$. A floating-point maximisation
 over $p$ and the parameters (program \file{relax\_primal.py}) gave $1.25048$ with two pairs
 per party, the generic case of $\mathbb{C}^4\otimes\mathbb{C}^4$ (the maximiser is the example
 above, with a second pair of Bob at $b=0$), and $1.25085$ when Alice
-has in addition a singleton with label $0$; for comparison, $1+I^*\approx1.25088$. A proof
-of $\beta_4=1/4$ along these lines, if the equality holds, has to keep more of the state than
-these norms. An
-alternative is an exact version of the dimension-constrained relaxations of
-Refs.~\cite{NdlTV,NV15}.
+has in addition a singleton with label $0$; for comparison, $1+I^*\approx1.25088$. The proof
+of $\beta_4=1/4$ in Section~\ref{sec:dimfour} therefore keeps more than these norms, namely the
+operator $W_A$ or $W_B$ of one party. Another route would be an exact version of the
+dimension-constrained relaxations of Refs.~\cite{NdlTV,NV15}.
 
 The example is consistent with Theorem~\ref{thm:gap}: Bob has a label $0$, which excludes
 part~(a) and part~(c) with Bob as the restricted party, and $a_2<\cos\vartheta_0$, which
@@ -1317,20 +1781,20 @@ parameter between $0.56$ and $0.69$, and the two remaining parameters are close 
 These are the labels at the end of an open chain, as in the example above.
 
 \emph{Open questions.} The numerical results of Ref.~\cite{PV10} suggest $\beta_k=1/4$ for
-all $k\le11$. This is proved for $k\le3$. For $4\le k\le11$ the bound $\Ibell\le1/4$ is
+all $k\le11$. This is proved for $k\le4$. For $5\le k\le11$ the bound $\Ibell\le1/4$ is
 proved only for restricted classes of strategies: maximally entangled states \cite{VW11};
 strategies with $\mean{A_1}+\mean{A_2}\le\mean{B_1}+\mean{B_2}$, by \eqref{eq:corpart} and
 the bound of Ref.~\cite{Kaniewski}; a single Jordan angle per party
-(Theorem~\ref{thm:single}); states of Schmidt number at most three
-(Corollary~\ref{cor:schmidt}); and open chain states of length at most $11$, with the margin
+(Theorem~\ref{thm:single}); states of Schmidt number at most four
+(Corollary~\ref{cor:dimfour}); open chain states of length at most $11$, with the margin
 $10^{-4}$ (Theorem~\ref{thm:chains}); and strategies with a spectral gap
-(Theorem~\ref{thm:gap}). Among the aligned states, those whose graph contains a
-cycle are covered only in special cases: a single Jordan angle per party, at most three
-Schmidt coefficients, or parameters large enough for Theorem~\ref{thm:gap}. For two other Bell
+(Theorem~\ref{thm:gap}). Theorem~\ref{thm:chains} does not cover the aligned states whose graph contains
+a cycle; with such a state the bound is proved only if the strategy belongs to one of the other
+classes. For two other Bell
 inequalities with binary outcomes the dependence of the maximal value on the Schmidt rank
 was studied recently in Ref.~\cite{YangQian}.
 
-\emph{Numerical evidence for $4\le k\le11$.} We ran a see-saw iteration on
+\emph{Numerical evidence for $5\le k\le11$.} We ran a see-saw iteration on
 $\mathbb{C}^d\otimes\mathbb{C}^d$ for $d=4,\dots,11$ (program \file{seesaw\_dim.py},
 floating point, complex states). One round replaces the three projectors of Alice by the
 best ones for the current state and projectors of Bob, then those of Bob, then the state by
@@ -1338,7 +1802,8 @@ the top eigenvector of the Bell operator; no step decreases the value. The rando
 are random projectors of Bob and a random state. The structured starts are perturbations of
 open chains near their optimum, of direct sums of two-qubit strategies with value $1/4$,
 and of the closed chains of Section~\ref{sec:chains}. Table~\ref{tab:seesaw} lists the runs.
-None ended above $1/4+10^{-9}$, while with $d=12$ and starts near chains the same program
+For $d=4$ they are a check of Theorem~\ref{thm:beta4}.
+None of the runs ended above $1/4+10^{-9}$, while with $d=12$ and starts near chains the same program
 returns $1/4+6.44\times10^{-5}$. The final values of $329\,000$ of the random runs were
 stored. All but four of them lie within $2\times10^{-6}$ of $1/4$ or of the value of a
 local optimum of an open chain with at most $d$ vertices; the four others are probably runs
@@ -1381,9 +1846,14 @@ Lemma~\ref{lem:chains}, that is, on the second certificate, whose claims are ine
 between quadratic polynomials with integer coefficients; Theorem~\ref{thm:chains}(b) rests
 on the exact evaluation of one strategy with rational data. Theorem~\ref{thm:gap} and
 Corollary~\ref{cor:gap} are proved by hand in Section~\ref{sec:gap} from
-Proposition~\ref{prop:bound}; they use neither certificate, and the program
+Proposition~\ref{prop:bound}; they use no certificate, and the program
 \file{verify\_gap\_theorem.py} only rechecks the identities and the signs that occur in
-the proof. The statements of Sections~\ref{sec:gap} and~\ref{sec:discussion} that are
+the proof. Theorem~\ref{thm:beta4} and Corollary~\ref{cor:dimfour}(a) rest on hand proofs, which are those of
+Proposition~\ref{prop:bound}, of Theorem~\ref{thm:gap}(c), of Lemmas~\ref{lem:onesided}--\ref{lem:det} and of the
+reduction to finitely many inequalities in Section~\ref{sec:dimfour}, and on Lemma~\ref{lem:certfour}, that is, on the
+third certificate, whose claims are inequalities between polynomials in one variable of degree at most six with
+coefficients in $\mathbb{Q}(\sqrt3)$. They use neither Lemma~\ref{lem:D} nor the first two certificates; the
+upper end in Corollary~\ref{cor:dimfour}(b) is Theorem~\ref{thm:chains}(b). All statements that are
 marked as floating point are numerical evidence, and no proof uses them. The argument has not been formalised
 in a proof assistant; the Lean development of Ref.~\cite{Pauwels} suggests that this is
 within reach.
@@ -1393,7 +1863,7 @@ The proofs, the programs and a first version of this text were produced by the A
 Claude (Anthropic), working from a research brief written by the author, who directed the
 work. The same system searched the literature and compared the citations with their
 sources. The author has checked by hand all the arguments of the paper and has run the
-verifiers of the two certificates, of the strategies and of the algebra of
+verifiers of the three certificates, of the strategies and of the algebra of
 Theorem~\ref{thm:gap}. The author takes full responsibility for the content of the paper.
 
 \begin{thebibliography}{99}
@@ -1456,6 +1926,10 @@ V.~Scarani, Phys.~Rev.~Lett. \textbf{100}, 210503 (2008), arXiv:0802.0760.
 
 \bibitem{Mghirbi} N.~Mghirbi, \emph{Critical Bellman--Jacobi dynamics for reversible Bell
 functionals} (2026), preprint on Zenodo, doi:10.5281/zenodo.22688831.
+
+\bibitem{MghirbiBounds} N.~Mghirbi, \emph{Proof-carrying exact bounds for the $I_{3322}$ Bell
+inequality}, release 2.0.0 (2026),\newline
+\url{https://github.com/MaskoMys/i3322-proof-carrying-bounds}.
 
 \bibitem{YangQian} Y.-G.~Yang and C.~Qian, \emph{Schmidt rank and the attainment of maximal
 Bell violations} (2026), arXiv:2612.25533.

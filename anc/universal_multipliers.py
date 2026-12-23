@@ -19,7 +19,7 @@ Usage:  python universal_multipliers.py scan [N]      intervals [lo, hi] for bot
         python universal_multipliers.py one LO_A HI_A LO_B HI_B [N] [singletons, e.g. 1,0,-1 or none]
                                             [singletons of Bob, if different from Alice's]
 
-The numbers quoted in Section 8 of the second version of the paper (room beyond Theorem 13):
+The numbers quoted in Section 8 of the paper (room beyond Theorem 13):
   part (a):  one 0.52 1 0.52 1 41 1,-1      (and 0.51, 0.50 for the first failures)
   part (b):  one 0.76 1 0.76 1 41 1,0,-1    (and 0.75)
   part (c):  one 0.76 1 0 1 41 1,-1 1,0,-1  (and 0.72; Alice has the gap, Bob is arbitrary)
