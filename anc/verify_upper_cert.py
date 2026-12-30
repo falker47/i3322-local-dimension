@@ -1,6 +1,6 @@
 """VERIFIER (exact rational arithmetic, Python standard library only).
 
-Independent of gen_upper_cert.py: shares no code with it and uses no floats in
+Independent of gen_upper_cert.py: imports nothing from it and uses no floats in
 any decision.  It checks the certificate of Lemma 7 of the paper (the
 "statement" field of the certificate file calls it Lemma D):
 

@@ -11,7 +11,7 @@ With one pair per party Phi <= 5/4 (Lemma 7 of the paper).  This script evaluate
 LOWER bound of Phi at one explicit point with label sets that fit local
 dimension 4 x 3,
 
-  Alice: two pairs, labels (a1, -a1, a2, -a2);  Bob: one pair and one singleton, labels (b, -b, 0),
+  Alice: two pairs, labels (a2, -a2, a1, -a1);  Bob: one pair and one singleton, labels (b, -b, 0),
 
 and finds Phi > 5/4.  Hence no choice of multipliers can bring all cells below
 5/4 for these labels: the estimate fails as soon as one party has two angles.
@@ -39,8 +39,8 @@ def w(u, v):
     return u * v + (u - v) / 2
 
 
-a1, a2, b = Fr(87338, 100000), Fr(65157, 100000), Fr(8683, 10000)
-U = [a1, -a1, a2, -a2]                    # Alice: pairs (0,1) and (2,3)
+a1, a2, b = Fr(65157, 100000), Fr(87338, 100000), Fr(8683, 10000)
+U = [a2, -a2, a1, -a1]                    # Alice: pairs (0,1) and (2,3)
 V = [b, -b, Fr(0)]                        # Bob: pair (0,1), singleton 2 with label 0
 RAW = {(0, 0): 44588, (1, 1): 40016, (3, 1): 8565, (2, 2): 6832}
 TOT = sum(RAW.values())
@@ -49,8 +49,8 @@ P = {k: Fr(v, TOT) for k, v in RAW.items()}
 R = [sum(P.get((i, j), 0) for j in range(3)) for i in range(4)]
 C = [sum(P.get((i, j), 0) for i in range(4)) for j in range(3)]
 phi = sum(p * w(U[i], V[j]) for (i, j), p in P.items())
-phi += sqrt_lo(1 - a1 * a1) * sqrt_lo(R[0] * R[1])     # Alice, pair a1
-phi += sqrt_lo(1 - a2 * a2) * sqrt_lo(R[2] * R[3])     # Alice, pair a2
+phi += sqrt_lo(1 - a2 * a2) * sqrt_lo(R[0] * R[1])     # Alice, pair a2
+phi += sqrt_lo(1 - a1 * a1) * sqrt_lo(R[2] * R[3])     # Alice, pair a1
 phi += sqrt_lo(1 - b * b) * sqrt_lo(C[0] * C[1])       # Bob, pair b
 phi += C[2] / 2                                        # Bob, singleton with label 0
 

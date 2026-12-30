@@ -1,6 +1,6 @@
 """VERIFIER of the algebra in the proof of Theorem 13 (strategies with a spectral gap).
 
-Standard library only, exact arithmetic; shares no code with any other program.
+Standard library only, exact arithmetic; imports no other program of this work.
 
 Theorem 13 is proved by hand in the paper.  Its proof uses polynomial identities with
 coefficients in Q(sqrt 3) and in Q(sqrt 3, nu), nu = kappa0 = sqrt(sqrt(3)/2 - 1/4), and the

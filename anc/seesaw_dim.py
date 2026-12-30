@@ -1,4 +1,4 @@
-"""See-saw search for I3322 > 1/4 in C^d x C^d, d = 4..11.
+"""See-saw search for I3322 > 1/4 in C^d x C^d; the paper quotes runs with d = 4..13.
 
 Floating point, not part of any proof.  Complex states and projectors.  One see-saw
 round is: best projectors of Alice for the current state and Bob, best projectors of
