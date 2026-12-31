@@ -1,17 +1,30 @@
-# The maximum of the I3322 Bell inequality up to local dimension twelve
+# The maximum of the I3322 Bell inequality
 
 Maurizio Falconi, December 2026. ORCID [0009-0005-3162-3651](https://orcid.org/0009-0005-3162-3651)
 
-Preprint, not peer reviewed: [`beta3_i3322_v8.pdf`](beta3_i3322_v8.pdf). Earlier versions are on arXiv: [2612.40716](https://arxiv.org/abs/2612.40716).
+Two preprints, not peer reviewed:
 
-The I3322 inequality is the simplest bipartite Bell inequality after CHSH, and its maximal quantum value is not attained in finite dimension. Let β_k be its maximum when both local dimensions are at most k. The paper proves that
+1. "The maximum of the I3322 Bell inequality up to local dimension twelve": [`beta3_i3322_v8.pdf`](beta3_i3322_v8.pdf). Earlier versions are on arXiv: [2612.40716](https://arxiv.org/abs/2612.40716).
+2. "The I3322 Bell inequality self-tests an infinite-dimensional strategy", 31 December 2026: [`self-testing/i3322_selftest.pdf`](self-testing/i3322_selftest.pdf). It is not on arXiv yet.
+
+The I3322 inequality is the simplest bipartite Bell inequality after CHSH, and its maximal quantum value I\* = 0.2508753845… is not attained in finite dimension. Let β_k be its maximum when both local dimensions are at most k.
+
+The first paper proves that
 
 - β_k = 1/4 for 2 ≤ k ≤ 11;
 - β₁₂ = 0.2500643651…, the value of an open chain with twelve Schmidt coefficients, and β_k > β₁₂ for k ≥ 13.
 
 So a value above 1/4 certifies Schmidt number at least twelve, a value above β₁₂ at least thirteen, and both numbers are the best possible. The proofs use five certificates. The programs in `anc` check them with rational numbers or integers, and the three certificates of Sections 10 and 11 have two independent verifiers each.
 
-## Versions
+The second paper proves that
+
+- the optimal strategy is unique: every strategy with the value I\*, also in the commuting-operator model, is the known infinite chain up to local isometries. So I3322 self-tests a state with infinitely many Schmidt coefficients;
+- this is robust: a strategy with the value I\* − ε is within O(√ε) of the optimal one, in any dimension;
+- c ρᵏ ≤ I\* − β_k ≤ c′ ρᵏ for all k, with ρ = 0.9275645797…. So the least local dimension for the value I\* − ε is 13.2991… × ln(1/ε) + O(1).
+
+Two finite steps of its proofs are checked by the programs in `self-testing/anc`, in integer arithmetic.
+
+## Versions of the first paper
 
 - Version 8, 30 December 2026: the exact value in local dimension twelve (Section 11). This is the version in this folder. It is not on arXiv yet; the date in the text, January 2027, is that of the planned arXiv version.
 - Version 7, 29 December 2026: β_k = 1/4 up to local dimension eleven. It is [arXiv:2612.40716v3](https://arxiv.org/abs/2612.40716v3).
@@ -23,6 +36,8 @@ Versions 1, 2 and 5 were not published.
 
 ## Contents
 
+First paper:
+
 - `beta3_i3322_v8.pdf`: the paper
 - `beta3_i3322_v8.tex`, `fig_tiling.tex`: LaTeX source of the paper and its figure
 - `anc/upper_bound_d3.json`: certificate of Lemma 7 (local dimension three)
@@ -33,9 +48,15 @@ Versions 1, 2 and 5 were not published.
 - `anc/lower_bound_strategy_d2.json`, `_d3.json`, `_d12.json`, `_d13.json`, `_d30.json`: strategies in local dimension 2, 3, 12, 13 and 30
 - `anc/verify_*.py`, `anc/two_angle_witness.py`: the programs that check them
 - the other programs and files in `anc/`: generators and numerical cross-checks, which are not part of the proof
-- `SHA256SUMS.txt`: digests of all the files above
 
-`anc/README.txt` lists every program with its command.
+Second paper, in `self-testing/`:
+
+- `i3322_selftest.pdf`, `i3322_selftest.tex`: the paper and its LaTeX source
+- `anc/critical.json`: the data for Lemma 8 and for the bounds of I\*
+- `anc/check_critical.py`, `anc/check_unique.py`: the programs of the proof
+- `anc/gen_critical.py`, `anc/ideal.py`: the program that found the data, and the numbers of Table 1; they are not part of the proof
+
+`SHA256SUMS.txt` has the digests of all these files. `README.txt` in each folder `anc` lists the programs with their commands.
 
 ## Running the checks
 
@@ -64,9 +85,16 @@ From the folder `anc`:
 | `python verify_contact.py contact_family.json` | `VERIFIED` (Lemmas 32 and 40) |
 | `python verify_contact_second.py contact_family.json` | `VERIFIED` (the same) |
 
+From the folder `self-testing/anc`:
+
+| Command | Expected output |
+|---|---|
+| `python check_critical.py` | `VERIFIED` (bounds of I\*, Lemma 8, inequalities between the constants) |
+| `python check_unique.py` | `VERIFIED` (Section 8: there is only one orbit) |
+
 Each command ends with exit code 0. On a laptop the four with `--jobs` take one to three minutes each, the others less than half a minute.
 
-The SHA-256 digests of the five certificates and of the weights for Theorem 15, also printed in the paper, are
+The SHA-256 digests of the five certificates and of the weights for Theorem 15, also printed in the first paper, are
 
     71df1e3f11852f67a3266198b3c356d4d02dab358dc38173ebd0b33087969fdd  upper_bound_d3.json
     d2bedc4a36fd57b2544576a5b5a25d3be85ee4107fcd247eb7968e1daf9b08e8  chains_n11.json
@@ -77,11 +105,11 @@ The SHA-256 digests of the five certificates and of the weights for Theorem 15, 
 
 ## Building the PDF
 
-Run `pdflatex beta3_i3322_v8` three times in the main folder.
+Run `pdflatex beta3_i3322_v8` three times in the main folder, and `pdflatex i3322_selftest` three times in `self-testing`.
 
 ## Use of AI
 
-The author wrote the research brief and directed the research. Anthropic Claude was the tool for exploring the problem, developing the proofs and the programs, searching the literature, comparing the citations with their sources and drafting the text. The tool is not an author. The author checked by hand all the arguments of the paper, ran the verifiers of the five certificates, of the strategies, of the algebra of Theorem 13 and of the numbers of Theorem 15, and takes responsibility for the research, text, proofs and code.
+The author wrote the research brief and directed the research. Anthropic Claude was the tool for exploring the problem, developing the proofs and the programs, searching the literature, comparing the citations with their sources and drafting the text. The tool is not an author. The author checked by hand all the arguments of the first paper, ran the verifiers of the five certificates, of the strategies, of the algebra of Theorem 13 and of the numbers of Theorem 15, and takes responsibility for the research, text, proofs and code.
 
 ## Licence
 

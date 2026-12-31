@@ -1,0 +1,879 @@
+% Compile with:  pdflatex i3322_selftest, three times.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The I3322 Bell inequality self-tests an infinite-dimensional strategy},
+            pdfauthor={Maurizio Falconi}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Ibell}{I_{3322}}
+\newcommand{\Is}{I^*}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\HA}{\mathcal{H}_A}
+\newcommand{\HB}{\mathcal{H}_B}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\zeros}{\mathcal{Z}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title{The $\Ibell$ Bell inequality self-tests\\ an infinite-dimensional strategy}
+\author{Maurizio Falconi\thanks{Independent researcher, Parma, Italy. \texttt{maurizio.falconi47@gmail.com}}}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The maximal quantum value $\Is=0.2508753845\ldots$ of the $\Ibell$ Bell inequality is attained by an
+infinite-dimensional strategy and by no finite-dimensional one. We prove that the optimal strategy is
+unique: every strategy with the value $\Is$, also in the commuting-operator model, is the known chain
+of P\'al and V\'ertesi with infinitely many Schmidt coefficients, up to local isometries and an
+additional state that is not measured. So a Bell inequality with three two-outcome measurements per
+party self-tests an infinite-dimensional entangled state, and the set of quantum correlations has
+exactly one point of maximal value. The statement is robust with an error of the best possible order: a
+strategy with the value $\Is-\varepsilon$ is within $O(\sqrt\varepsilon)$ of the optimal one, in any
+dimension. We also determine how fast finite dimensions approach the maximum. If
+$\beta_k$ is the maximal value for local dimension $k$, then $c\rho^k\le\Is-\beta_k\le c'\rho^k$ for all
+$k$, with positive constants $c,c'$ and an explicit algebraic function $\rho=0.9275645797\ldots$ of
+$\Is$. Hence the least local dimension, and the least Schmidt number, for the value $\Is-\varepsilon$ is
+$13.2991\ldots\times\ln(1/\varepsilon)+O(1)$. These results answer two questions of Pauwels. The proofs
+are by hand, except for two finite computations that are checked in exact integer arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+The $\Ibell$ inequality \cite{Froissart,CollinsGisin} has three two-outcome measurements per party. After the
+CHSH inequality it is the simplest bipartite Bell inequality with two-outcome measurements, and its quantum maximum is of a different kind. P\'al and
+V\'ertesi \cite{PV10} found numerically chains of growing length whose values increase to $\Is\approx0.2508754$, and
+conjectured that no finite-dimensional strategy attains this value. In August and September 2026 this was proved by
+Douglas \cite{Douglas}, Mghirbi \cite{Mghirbi}, Krohn-Grimberghe \cite{KrohnGrimberghe}, Pauwels \cite{Pauwels} and Coladangelo \cite{Coladangelo}; it was also announced by Connor \cite{Connor}, in a manuscript that we have not seen. The value is attained in infinite dimension
+\cite{Douglas,Mghirbi,KrohnGrimberghe,Coladangelo}. Refs.~\cite{KrohnGrimberghe,Lin} characterise the number $\Is$ and compute it with proved error bounds.
+
+Two natural questions remained. Pauwels \cite[Sec.~VI]{Pauwels} asks how fast the gap between $\Is$ and the maximum
+$\beta_k$ in local dimension $k$ closes when $k$ grows, and ``is there a robust rigidity statement for nearly maximal finite-dimensional
+strategies'': the known theorems are about values, and ``a self-testing statement would identify the strategies behind them''.
+Ref.~\cite[Sec.~13]{KrohnGrimberghe} names the same two points, ``uniqueness or self-testing of the spatial or
+commuting maximizer'' and ``a sharp dimension-versus-error lower bound'', among the statements that it does not prove.
+We answer both; the constant factors in our bounds are not explicit.
+
+\emph{Uniqueness.} The optimal strategy is unique in the sense of self-testing \cite{MayersYao,SupicBowles}
+(Theorem~\ref{thm:unique}): from the value $\Is$ alone one can deduce the state, which has infinitely many Schmidt coefficients, and all the measurements, up to local isometries.
+The same is true in the commuting-operator model, so the functional $\Ibell$ has exactly one maximiser in the
+set of quantum correlations, however infinite-dimensional systems are described (Corollary~\ref{cor:point}). This corrects the remark in \cite[Section~II~C]{Sasmal} that the maximal violation of $\Ibell$ does not determine the strategy. The statement is robust:
+every strategy with the value $\Is-\varepsilon$, in particular every finite-dimensional one, is within $K\sqrt\varepsilon$ of the optimal strategy, with a constant $K$ that does not depend on the dimension
+(Theorem~\ref{thm:robust}).
+
+Self-testing of states with infinitely many Schmidt coefficients is known in larger scenarios. Coladangelo and Stark \cite{ColadangeloStark} found a correlation that no finite-dimensional strategy has, and Nielsen \cite{Nielsen} deduced from it a state with a geometric sequence of Schmidt coefficients (see Refs.~\cite{YangQian,Ercan}).
+Yang and Qian \cite[Theorem~6.1]{YangQian} constructed a Bell inequality with three and four two-outcome measurements whose pure tensor-product maximisers all contain one fixed state of infinite Schmidt rank. Ercan \cite{Ercan} constructed, for every pure bipartite state, a Bell inequality with three and four measurements that self-tests this state and one measurement of each party, with as many outcomes as there are Schmidt coefficients; for geometric sequences of coefficients the error is $O(\sqrt\varepsilon)$, and a second inequality, with four and six measurements, has an error of this order for power laws. Douglas and Mghirbi \cite{DouglasMghirbi} constructed a finite nonlocal game whose perfect tensor-product strategies all contain one fixed state of infinite entanglement entropy, and Paddock and Schmidt \cite{PaddockSchmidt} a self-test for exact embezzlement in the commuting-operator model. These tests are built for the purpose. Here the inequality is a given one, in the smallest scenario with two-outcome measurements in which infinite dimension can be needed at all \cite[Proposition~6.8]{Mghirbi}, and its value determines the state and all six measurements, for commuting-operator strategies too.
+
+\emph{Dimension.} We prove $\Is-\beta_k=\Theta(\rho^k)$, with an explicit number $\rho$ (Theorem~\ref{thm:rate}). Douglas \cite[Theorem~6]{Douglas} proved that the least
+dimension for the value $\Is-\varepsilon$ is $\Theta(\log(1/\varepsilon))$, with the constant $23.9011$ in the upper bound and a constant in the lower bound that is only known to exist. Kremer \cite{Kremer} computed, for every $n\le1000$, a strategy of local dimension $32n+1$ with an error below $10^{-n}$; by Theorem~\ref{thm:rate} the least dimension is $30.62\ldots n+O(1)$. An explicit lower bound, $\Is-\beta_k\ge2^{-142-118k}$, was announced by He \cite{He}; that record is no longer available, and we know only its abstract. For finite sections of the optimal chain Mghirbi \cite[Theorem~7.14 and Corollary~8.7]{Mghirbi} determined the exact exponent of the loss, and the numbers $C$ and $\rho$ of our theorem are, as functions of $\Is$, already in Ref.~\cite[(3.5) and~(3.6)]{KrohnGrimberghe}. New is that no strategy does better: the lower bound holds with the same $\rho$ for all strategies, and both bounds hold up to constant factors. Mghirbi \cite[Section~7.7]{Mghirbi} leaves such a lower bound open and explains the difficulty: the spectral distributions that one can control do not show how the measurements rearrange multiplicities. We compare the singular values of the blocks of the state instead (Section~\ref{sec:lower}). For the inequalities of Refs.~\cite{YangQian,Ercan} laws of this form were proved there. For small $k$ the values are known: $\beta_k=1/4$ for $2\le k\le11$ \cite{Falconi} (for $k=2$ see already \cite[Proposition~1]{Pauwels}, and for $k\le10$ independently also \cite{Maley}), and
+$\beta_{12}=0.2500643651\ldots$ \cite{Falconi}.
+
+\emph{Method.} The starting point is the function that Refs.~\cite{Coladangelo,Douglas,Mghirbi} use to bound the value, the critical solution $g$ of an inequality between two labels
+(Section~\ref{sec:critical}). It gives a certificate, a decomposition of $\Is-\Ibell$ into three nonnegative operators \cite[(5)]{Douglas}, \cite[Theorem~5.2]{Mghirbi} (Section~\ref{sec:certificate}). In an optimal strategy all three
+vanish on the state, and then the labels of the state lie in the zero set of a function of two variables. We show that this set consists of the pairs of consecutive labels of a single orbit of an explicit map of three variables (two labels and a value of $g$), together with two limit points
+(Sections~\ref{sec:zeros} and~\ref{sec:unique}). Two steps need a computer: bounds for $\Is$ and $g$ (Lemma~\ref{lem:certificate}), and the uniqueness of the orbit, which is reduced to one monotonicity property of one analytic function. The same property shows that the zeros are not degenerate (Section~\ref{sec:smooth}), and this gives the error $O(\sqrt\varepsilon)$: away from the centre of the chain the errors of the labels and of the state contract. The lower bound in Theorem~\ref{thm:rate} uses the same certificate with an
+error term: up to $O(\varepsilon^{1/2})$ the singular values of the state in different regions of the labels are comparable up to the factor $\rho$, and this forces the number of singular values to be large.
+
+The proofs are complete in themselves: where a step is already in one of the recent preprints we cite it, but we do not rely on it. All inequalities are proved for every $\Is$ in the interval \eqref{eq:interval}, which we establish ourselves; only the printed digits use the more precise value of Ref.~\cite{KrohnGrimberghe}. Theorem~\ref{thm:rate} needs only the first of the two programs of Section~\ref{sec:programs}.
+
+\section{Results}\label{sec:results}
+
+A \emph{strategy} consists of Hilbert spaces $\HA$, $\HB$, a density operator on $\HA\otimes\HB$, and operators $0\le A_x\le\one$ on $\HA$ and $0\le B_y\le\one$ on $\HB$,
+$x,y\in\{1,2,3\}$, one for each two-outcome measurement. The spaces may have infinite dimension. A \emph{purification} of the state is a unit vector $\psi\in\HA\otimes\HB\otimes\mathcal H_P$ whose reduced state on $\HA\otimes\HB$ is the given one; nobody has access to $\mathcal H_P$. The value of the strategy is, as in Refs.~\cite{Pauwels,Falconi},
+\begin{equation}\label{eq:I}
+\begin{aligned}
+ \Ibell ={}& -\mean{A_2}-\mean{B_1}-2\mean{B_2}
+            +\mean{A_1B_1}+\mean{A_1B_2}+\mean{A_2B_1}+\mean{A_2B_2}\\
+          & -\mean{A_1B_3}+\mean{A_2B_3}-\mean{A_3B_1}+\mean{A_3B_2}.
+\end{aligned}
+\end{equation}
+Here $\mean{X}$ is the expectation value of $X$, and $A_xB_y$ stands for $A_x\otimes B_y$. The \emph{correlation} of the strategy is the list of the $15$ numbers $\mean{A_x}$, $\mean{B_y}$, $\mean{A_xB_y}$. In a \emph{commuting-operator strategy} the operators $0\le A_x,B_y\le\one$ act on one Hilbert space, $A_xB_y=B_yA_x$ for all $x,y$, and the state is a unit vector.
+
+For $k\ge1$ let $\beta_k$ be the maximum over the strategies with $\dim\HA\le k$ and $\dim\HB\le k$, so $\beta_1=0$, and let $\Is=\sup_k\beta_k$.
+A strategy is \emph{projective} if the $A_x$ and $B_y$ are projectors and the state is a unit vector $\psi\in\HA\otimes\HB$. For questions about the value alone, without a bound on the dimension, it is enough to consider these: the state can be replaced by a purification, with the additional system given to one party, and the effects by
+projectors on a larger space (an explicit form, which also works for commuting operators, is in the proof of Theorem~\ref{thm:unique}). For $\beta_k$ a reduction that keeps the dimension is at the beginning of Section~\ref{sec:lower}.
+
+\subsection{The rate}
+
+Put
+\begin{equation}\label{eq:constants}
+ C^2=\tfrac18\Bigl(5+4\Is+\sqrt{(4\Is-1)(4\Is+7)}\Bigr),\quad s=\sqrt{1-C^2},\quad \rho=\frac{\Is+s^2-C(1-2\Is-2s^2)}{s},
+\end{equation}
+with $C>0$.
+
+\begin{theorem}\label{thm:rate}
+We have $0<\rho<1$, and there are constants $0<c\le c'$ with
+\[ c\,\rho^k\;\le\;\Is-\beta_k\;\le\;c'\rho^k\qquad\text{for all }k\ge1. \]
+More generally, every strategy whose state has Schmidt number at most $k$, in local spaces of any dimension, has a value of at most $\Is-c\rho^k$.
+\end{theorem}
+
+Here a state has Schmidt number at most $k$ if it is in the closed convex hull, in the trace norm, of the vector states of Schmidt rank at most $k$.
+
+So the least $k$ with $\beta_k\ge\Is-\varepsilon$ is $\ln(1/\varepsilon)/\ln(1/\rho)+O(1)$ as $\varepsilon\to0$. With the value $\Is=0.25087538451397653\ldots$ of Ref.~\cite{KrohnGrimberghe},
+\[ C=0.87827294518\ldots,\qquad\rho=0.92756457971\ldots,\qquad 1/\ln(1/\rho)=13.2991351931\ldots. \]
+The numbers $C$ and $\rho$ are the limits of the labels and of the ratios of consecutive Schmidt coefficients at the end of the optimal chain; for this reason they occur, as functions of $\Is$, also in \cite[(3.5) and~(3.6)]{KrohnGrimberghe}. If $\Is$ were $1/4$, then \eqref{eq:constants} would give $C=\sqrt3/2$ and $\rho=1$; near this point $1-\rho=\sqrt{6(\Is-1/4)}+O(\Is-1/4)$. So the rate is slow because $\Is$ is close to $1/4$.
+
+\subsection{The optimal strategy}\label{sec:ideal}
+
+Let $b(t)=\frac12\sqrt{1-t^2}$. For a sequence $(c_j)_{j\in\ZZ}$ in $(-1,1)$ and a sequence $(y_j)_{j\in\ZZ}$ of positive numbers with $\sum_jy_j^2=1$ we define a projective strategy as follows. The two local spaces are $\ell^2(\ZZ)$, with orthonormal bases
+$(a_j)$ and $(b_j)$; the state is $\psi^*=\sum_jy_j\,a_j\otimes b_j$; and the projectors are $A_1^*=\frac12(\one+Z_A^*-X_A^*)$, $A_2^*=\frac12(\one+Z_A^*+X_A^*)$, $A_3^*=\frac12(\one+W_A^*)$ and the analogous $B_y^*$, where
+\begin{equation}\label{eq:ideal}
+\begin{aligned}
+ j\text{ odd: }&\ Z_A^*a_j=c_{j-1}a_j, &\ Z_B^*b_j&=c_jb_j, &\ X_B^*&:b_j\leftrightarrow2b(c_j)b_{j+1}, &\ W_A^*&:a_j\leftrightarrow a_{j+1},\\
+ j\text{ even: }&\ Z_A^*a_j=-c_ja_j, &\ Z_B^*b_j&=-c_{j-1}b_j, &\ X_A^*&:a_j\leftrightarrow2b(c_j)a_{j+1}, &\ W_B^*&:b_j\leftrightarrow b_{j+1}.
+\end{aligned}
+\end{equation}
+Here $X:v\leftrightarrow\mu v'$ means $Xv=\mu v'$ and $Xv'=\mu v$. The asterisk marks the objects of this strategy; adjoints are written with $\dagger$. On the pair $\{a_j,a_{j+1}\}$ with $j$ even, $Z_A^*$ has the eigenvalues $-c_j$ and $c_j$, so $Z_A^*$ and $X_A^*$ anticommute and $(Z_A^*)^2+(X_A^*)^2=\one$; the same for Bob. Hence the six operators are projectors. This is the infinite version of the
+chains of Ref.~\cite{PV10}, in the form of \cite[Definition~10.12]{Coladangelo}.
+
+\begin{theorem}[uniqueness]\label{thm:unique}
+There is exactly one sequence $(c_j)$ with $c_0=-c_1>0$ and exactly one positive sequence $(y_j)$ with $\sum_jy_j^2=1$ for which the strategy \eqref{eq:ideal} has the value $\Is$. Every optimal strategy is this one:
+\begin{itemize}
+\item[(a)] Let a strategy have the value $\Is$, and let $\psi\in\HA\otimes\HB\otimes\mathcal H_P$ be a purification of its state. Then there are Hilbert spaces $\mathcal K_A$, $\mathcal K_B$, isometries $V_A:\HA\to\ell^2(\ZZ)\otimes\mathcal K_A$, $V_B:\HB\to\ell^2(\ZZ)\otimes\mathcal K_B$ and a unit vector
+$\xi\in\mathcal K_A\otimes\mathcal K_B\otimes\mathcal H_P$ with
+\begin{equation}\label{eq:selftest}
+ (V_A\otimes V_B\otimes\one)(P\otimes Q\otimes\one)\,\psi=(P^*\otimes Q^*)\,\psi^*\otimes\xi
+\end{equation}
+for all $P\in\{\one,A_1,A_2,A_3\}$ and $Q\in\{\one,B_1,B_2,B_3\}$. Here $\one^*=\one$, and the tensor factors on the left are put in the order of those on the right.
+\item[(b)] Let a commuting-operator strategy with the unit vector $\psi$ have the value $\Is$. Let $\mathcal H_\psi$ be the closed subspace that the algebra of the six operators generates from $\psi$. Then there is a unitary
+$V:\mathcal H_\psi\to\ell^2(\ZZ)\otimes\ell^2(\ZZ)$ with $V\psi=\psi^*$, $VA_x=(A_x^*\otimes\one)V$ and $VB_y=(\one\otimes B_y^*)V$ on $\mathcal H_\psi$.
+\end{itemize}
+\end{theorem}
+
+The isometries in (a) do not act on the purifying system, as the definition of self-testing requires \cite{SupicBowles}. Part (b) is self-testing in the sense of Ref.~\cite{PSZZ}: the value $\Is$ determines the state on the algebra of the six measurements. The sequence $(c_j)$ is strictly decreasing, from $C$ for $j\to-\infty$ to $-C$ for $j\to\infty$, and $c_{1-j}=-c_j$, $y_{2-j}=y_j$. The weights $y_j^2$ decrease like $\rho^{2|j|}$. Table~\ref{tab:ideal} gives the first numbers.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rll}
+\hline
+$j$ & \rule{0pt}{2.6ex}$c_{-j}=-c_{j+1}$ & $y_{1-j}^2=y_{1+j}^2$\\
+\hline
+\rule{0pt}{2.6ex}0 & 0.37698937041625839716 & 0.03999681293096291215\\
+1 & 0.76882069752252388389 & 0.04812743790545511793\\
+2 & 0.85861836753768021391 & 0.05536794423000389438\\
+3 & 0.87487827909514099000 & 0.05173604178938136093\\
+4 & 0.87769063723196815361 & 0.04521975737738781183\\
+5 & 0.87817317612933340089 & 0.03901329143619753590\\
+6 & 0.87825585482508724022 & 0.03358199367200085138\\
+7 & 0.87827001771852807017 & 0.02889548717411425315\\
+\hline
+\end{tabular}
+\caption{The labels and the squared Schmidt coefficients of the optimal strategy near the centre of the chain, the vertex $j=1$ (floating point; program \file{ideal.py}).}
+\label{tab:ideal}
+\end{table}
+
+\begin{corollary}\label{cor:point}
+The supremum of $\Ibell$ over the commuting-operator correlations is $\Is$, and it is attained at exactly one correlation $p^*$. This $p^*$ is the correlation of a tensor-product strategy, but of no finite-dimensional one. It is, with three numbers $z$, $q$, $r$,
+\begin{gather*}
+ \mean{A_1}=\mean{A_2}=\tfrac12(1+z),\quad\mean{B_1}=\mean{B_2}=\tfrac12(1-z),\quad\mean{A_3}=\mean{B_3}=\tfrac12,\\
+ \mean{A_xB_y}=\frac14\begin{pmatrix}1+q&1+q&1+z-r\\1+q&1+q&1+z+r\\1-z-r&1-z+r&1\end{pmatrix}_{xy},\qquad q+z+r=1+\Is.
+\end{gather*}
+\end{corollary}
+
+In floating point $z=0.0398986031\ldots$, $q=0.6737011547\ldots$ and $r=0.5372756266\ldots$. So the functional $\Ibell$ exposes one point of the set of quantum correlations, in the sense of Ref.~\cite{Goh}, and this is the same point for the closure of the set of finite-dimensional correlations, for the tensor-product correlations with infinite dimension and for the commuting-operator correlations.
+
+\begin{theorem}[robustness]\label{thm:robust}
+There is a constant $K$ with the following property. Let a strategy, in local spaces of any dimension, have a value of at least $\Is-\varepsilon$, and let $\psi$ be a purification of its state. Then there are isometries $V_A$, $V_B$ and a unit vector $\xi$ as in Theorem~\ref{thm:unique}(a) with
+\[ \bigl\|(V_A\otimes V_B\otimes\one)(P\otimes Q\otimes\one)\,\psi-(P^*\otimes Q^*)\,\psi^*\otimes\xi\bigr\|\le K\varepsilon^{1/2} \]
+for all $P\in\{\one,A_1,A_2,A_3\}$ and $Q\in\{\one,B_1,B_2,B_3\}$. For a commuting-operator strategy on a space $\mathcal H$ the same is true with a unit vector $\xi\in\mathcal K$ and an isometry $V=V_AV_B:\mathcal H\to\ell^2(\ZZ)\otimes\ell^2(\ZZ)\otimes\mathcal K$ in the place of $V_A\otimes V_B\otimes\one$, where $V_A$ and $V_B$ are isometries whose matrix elements are in the von Neumann algebras generated by the $A_x$ and by the $B_y$. So for every commuting-operator correlation with a value of at least $\Is-\varepsilon$ the numbers $\mean{A_x}$, $\mean{B_y}$, $\mean{A_xB_y}$ differ by at most $K\varepsilon^{1/2}$ from those of $p^*$.
+\end{theorem}
+
+The order $\varepsilon^{1/2}$ is the best possible. With the measurements of the optimal strategy and the state $\cos\vartheta\,\psi^*+\sin\vartheta\,\zeta$, where $\zeta$ is the unit vector in the direction of $(A_1^*+A_2^*-1-z)\psi^*$, the value is $\Is-O(\vartheta^2)$, but $\mean{A_1}+\mean{A_2}$ changes by $2\vartheta\,\|(A_1^*+A_2^*-1-z)\psi^*\|+O(\vartheta^2)$; these numbers do not depend on the isometries.
+
+The proof gives no explicit $K$, and $K$ is large. In floating point there is a strategy of another kind with a value of only $6.9\times10^{-6}$ below $\Is$, the limit of the second family of chains of Ref.~\cite{PV10}: a chain with infinitely many vertices whose end has the label $0$. Its Schmidt coefficients show that its distance from $\psi^*\otimes\xi$ is at least $0.35$ for all isometries and all $\xi$. So $K>130$, and a strategy with the value $\Is-\varepsilon$, $\varepsilon\ge6.9\times10^{-6}$, need not be close to the optimal one.
+
+Pauwels asks for closeness to a finite chain. The finite chain with $k$ vertices of Section~\ref{sec:upper}, with its normalised vector $y$ as the state, differs from the infinite one by $O(\rho^{k/2})$ in all the vectors $(P^*\otimes Q^*)\psi^*$. So the infinite chain can be replaced in the theorem, with another $K$, by a finite one with $\ln(1/\varepsilon)/\ln(1/\rho)+O(1)$ vertices.
+
+\emph{Main symbols.} $C$, $s$, $\rho$: \eqref{eq:constants}; $c_j$, $y_j$: \eqref{eq:ideal}; $\Lambda$, $D$, $w$, $b$: beginning of Section~\ref{sec:critical}; $g$, $p$, $D_1$, $G$: Lemma~\ref{lem:g}; $R$, $\varphi_0$, $\Delta_0$: \eqref{eq:phi0}; $\zeros$ and orbits: Section~\ref{sec:zeros}; $g_0$, $p_0$: \eqref{eq:fixed}; $F_A$, $F_B$: \eqref{eq:F}; $\Phi$, $\lambda$: \eqref{eq:map} and Lemma~\ref{lem:hyperbolic}; $\chi$, $N$: Lemma~\ref{lem:smooth}; $x_j$, $u_j$: Section~\ref{sec:selftest}. The letter $K$ stands for constants, see \eqref{eq:small}.
+
+\section{The critical function}\label{sec:critical}
+
+Throughout, $\Lambda=1+\Is$ and, for $x,u,t\in[-1,1]$,
+\[ D(x,u)=\Lambda-xu-\tfrac12(x-u),\qquad w(t)=\tfrac14(1-t^2),\qquad b(t)=\sqrt{w(t)}. \]
+Note that $D(-u,-x)=D(x,u)$. For projectors $A_x$, $B_y$ let
+\begin{align*}
+ Z_A&=A_1+A_2-\one, & X_A&=A_2-A_1, & W_A&=2A_3-\one,\\
+ Z_B&=B_1+B_2-\one, & X_B&=B_2-B_1, & W_B&=2B_3-\one.
+\end{align*}
+Then $Z_A^2+X_A^2=\one$, $Z_AX_A=-X_AZ_A$, $W_A^2=\one$, the same for Bob, and \eqref{eq:I} becomes
+\begin{equation}\label{eq:T}
+ 1+\Ibell=\mean{T},\qquad T=Z_AZ_B+\tfrac12(Z_A-Z_B)+\tfrac12(X_AW_B+W_AX_B),
+\end{equation}
+as in Refs.~\cite{Coladangelo,Falconi}.
+
+\emph{Chains.} For $c_0,\dots,c_m$ in $[-1,1]$, $m\ge1$, let $J(c)$ be the symmetric tridiagonal $m\times m$ matrix with the diagonal elements $c_{r-1}c_r+\frac12(c_{r-1}-c_r)$, $1\le r\le m$, and the elements $b(c_r)$, $1\le r\le m-1$, beside the diagonal.
+
+\begin{lemma}\label{lem:chains}
+The largest eigenvalue of $J(c)$ is at most $\Lambda$. If $c_0,c_m\in\{1,-1\}$, then it is at most $1+\beta_m$.
+\end{lemma}
+
+\begin{proof}
+Take orthonormal vectors $a_1,\dots,a_m$ of Alice and $b_1,\dots,b_m$ of Bob, and use \eqref{eq:ideal} for $1\le j\le m$, as far as the vectors exist. Alice's label of $a_1$ is $c_0$, and the last vector has the label $c_m$ of Bob or $-c_m$ of Alice; no element of $X$ in \eqref{eq:ideal} belongs to these two labels. If such a label
+$t$ is $1$ or $-1$, let $X=0$ on the vector; otherwise add one more vector, with the label $-t$, and let $X$ exchange the two with the factor $2b(t)$. Let $W_A$ and $W_B$ be the identity on all the vectors on which \eqref{eq:ideal} does not define them. For a real unit vector $y$ the state $\sum_ry_ra_r\otimes b_r$ has $\mean{T}=y^{\mathsf T}J(c)y$: the additional vectors are orthogonal to all the $a_r$ and
+$b_r$ and contribute nothing. If the two ends are $\pm1$, the local dimension is $m$.
+\end{proof}
+
+\emph{The function $g$.} The following function is the main tool of Refs.~\cite[Section~7]{Coladangelo}, \cite[Section~5]{Douglas} and \cite[Sections~3--5]{Mghirbi}. Property (ii) below is Lemma~4.1 of Ref.~\cite{Mghirbi}, and \eqref{eq:phi0} and \eqref{eq:Delta0} are in Lemma~5.1 there; see also \cite[Section~5.1]{Douglas}. We include the short proofs. Let $q>\Lambda$ and $D_q=D+q-\Lambda$. For $u\in[-1,1]$ let $g_q(u)$ be the infimum, over all $m\ge1$ and all $c_0,\dots,c_{m-1}\in[-1,1]$, with $c_m=u$, of the last Schur pivot
+$\varpi_m=1/((q-J(c))^{-1})_{mm}$. The pivots satisfy
+\begin{equation}\label{eq:pivots}
+ \varpi_1=D_q(c_0,c_1),\qquad\varpi_{r+1}=D_q(c_r,c_{r+1})-\frac{w(c_r)}{\varpi_r},
+\end{equation}
+and $\varpi_m\ge q-\Lambda>0$ by Lemma~\ref{lem:chains}. Three properties follow.
+\begin{itemize}
+\item[(i)] $w(x)/g_q(x)+g_q(u)\le D_q(x,u)$ for all $x,u$: add the label $u$ to the chains that end in $x$.
+\item[(ii)] $g_q(t)\,g_q(-t)\ge w(t)$: join a chain that ends in $t$ to a chain $(c_0',\dots,c'_{m'}=-t)$, reversed and with the opposite signs, that is, continue it by $-c'_{m'-1},\dots,-c'_0$. The matrix of the joined chain consists of the two matrices and of the element $b(t)$ that connects them, and $q$ minus it is positive definite, so the product of the two last pivots is larger than $w(t)$.
+\item[(iii)] For a given chain the last pivot is an affine function of the last label with the slope $\frac12-c_{m-1}\in[-\frac12,\frac32]$. So $g_q$ is concave, with slopes in this interval.
+\end{itemize}
+For a given chain the pivots increase with $q$. So for $q\downarrow\Lambda$ the functions $g_q$ decrease to a concave function $g\ge0$ with slopes in $[-\frac12,\frac32]$.
+
+\begin{lemma}\label{lem:g}
+$g>0$ on $[-1,1]$. With $p=w/g$ we have, for all $x,u,t\in[-1,1]$,
+\begin{align}
+ D_1(x,u)&:=D(x,u)-p(x)-g(u)\ge0,\label{eq:D1}\\
+ G(t)&:=g(t)g(-t)-w(t)\ge0.\label{eq:G}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+(i) at $u=-1$, where $D_q(x,-1)=q-\frac12+\frac x2\le q$, gives $g_q\ge w/q$, so $g>0$ on $(-1,1)$. If $g(1)=0$, then $g(t)\le\frac12(1-t)$, so (ii) gives $g_q(-t)\ge w(t)/g_q(t)$ and in the limit $g(-t)\ge\frac12(1+t)$, hence $g(-1)\ge1$; but $g(-1)\le D(-1,-1)=\Is<1$, by the chains with
+one vertex. If $g(-1)=0$, then $g(-t)\le\frac32(1-t)$, so $g(t)\ge\frac16(1+t)$ and $g(1)\ge\frac13$; but $g(1)\le D(1,1)=\Is<\frac13$ by \eqref{eq:interval} below. Now (i) and (ii) pass to the limit.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:phi0}
+ R(t)=\sqrt{\frac{g(-t)}{g(t)}},\qquad\varphi_0(t)=b(t)R(t),\qquad\Delta_0(x,u)=D(x,u)-\varphi_0(x)-\varphi_0(-u).
+\end{equation}
+So $R(-t)=1/R(t)$ and $\varphi_0(t)\varphi_0(-t)=w(t)$. The function $\Delta_0$ is nonnegative: the vectors $v=(p(x)^{1/2},g(u)^{1/2})$ and $v'=(g(-x)^{1/2},p(-u)^{1/2})$ have the scalar product $\varphi_0(x)+\varphi_0(-u)$, and $|v|^2=D(x,u)-D_1(x,u)$, $|v'|^2=D(x,u)-D_1(-u,-x)$, so
+\begin{equation}\label{eq:Delta0}
+ \Delta_0(x,u)=\tfrac12D_1(x,u)+\tfrac12D_1(-u,-x)+\tfrac12|v-v'|^2\ge0.
+\end{equation}
+
+\emph{The first computation.} The program \file{check\_critical.py} proves in exact arithmetic (Section~\ref{sec:programs})
+\begin{equation}\label{eq:interval}
+ 0.250875<\Is\le0.25088,
+\end{equation}
+Lemma~\ref{lem:certificate} below, and all the inequalities between the constants $C$, $\rho$, \dots\ that we use, for every $\Is$ in the interval \eqref{eq:interval}; in particular $0.9<\rho<1$, the first statement of Theorem~\ref{thm:rate}. In the proofs we give their values at the true $\Is$.
+
+\section{The zeros}\label{sec:zeros}
+
+Let $\zeros$ be the set of the zeros of $\Delta_0$ in $[-1,1]^2$. It is compact and symmetric under $(x,u)\mapsto(-u,-x)$. Parts (i)--(iii) of the next lemma are essentially known, see \cite[Section~3]{Douglas}, \cite[Theorem~4.6 and Lemma~7.4]{Mghirbi} and \cite[Lemmas~8.2, 8.3 and~10.4]{Coladangelo}.
+
+\begin{lemma}\label{lem:zeros}
+Let $(x,u)\in\zeros$.
+\begin{itemize}
+\item[(i)] $D_1(x,u)=D_1(-u,-x)=0$, $G(x)=G(u)=0$ and $|x|,|u|<1$.
+\item[(ii)] $g$ is differentiable at $\pm x$ and $\pm u$, and $g'(u)=\frac12-x$, $g'(-x)=\frac12+u$.
+\item[(iii)] If $(x',u')$ is another point of $\zeros$, then $(x-x')(u-u')>0$.
+\item[(iv)] There are $x'',u''$ with $(x'',x)\in\zeros$ and $(u,u'')\in\zeros$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) By \eqref{eq:Delta0} the two values of $D_1$ vanish and $v=v'$, that is, $p(x)=g(-x)$ and $g(u)=p(-u)$. For $|x|=1$ we would have $p(x)=0<g(-x)$, and for $|u|=1$ similarly. Multiplication by $g(x)$ and by $g(-u)$ gives $G(x)=G(u)=0$.
+
+(ii) $G\ge0=G(u)$ gives for the one-sided derivatives $G'(u-)\le0\le G'(u+)$. But $G'(u+)-G'(u-)=g(-u)[g'(u+)-g'(u-)]-g(u)[g'((-u)-)-g'((-u)+)]\le0$, because $g$ is concave and positive. So both brackets vanish, and $g$ is differentiable at $u$ and at $-u$; the same for $x$. The function $D_1(x,\cdot)$ has its least value $0$ at the interior point $u$, so
+$-x+\frac12-g'(u)=0$; the function $D_1(-u,\cdot)$ has its least value $0$ at $-x$, so $u+\frac12-g'(-x)=0$.
+
+(iii) $0\le D_1(x,u')+D_1(x',u)=D_1(x,u')+D_1(x',u)-D_1(x,u)-D_1(x',u')=(x-x')(u-u')$. By (ii), $u$ determines $x$ and $x$ determines $u$, so neither factor vanishes.
+
+(iv) Let $q_n\downarrow\Lambda$ and take chains that end in $-u$ whose last pivots converge to $g(-u)$; let $x_n$ be their last label but one. By \eqref{eq:pivots} and $g_{q_n}\ge g$ the last pivot is at least $D(x_n,-u)-p(x_n)$. For a limit point $x'$ of $x_n$ we get $g(-u)\ge D(x',-u)-p(x')$, so $D_1(x',-u)=0$ by \eqref{eq:D1}. Put $u''=-x'$. Since $G(u)=0$, we have $\varphi_0(u)=(w(u)g(-u)/g(u))^{1/2}=g(-u)$, and $G\ge0$ gives
+$\varphi_0(-u'')=(p(x')g(-x'))^{1/2}\ge p(x')$. Hence $\Delta_0(u,u'')=D(x',-u)-\varphi_0(u)-\varphi_0(-u'')\le D_1(x',-u)=0$, so $(u,u'')\in\zeros$. The other half is this one for the point $(-u,-x)$.
+\end{proof}
+
+An \emph{orbit} is a sequence $(c_j)_{j\in\ZZ}$ with $(c_{j-1},c_j)\in\zeros$ for all $j$. By Lemma~\ref{lem:zeros}(iii) and (iv) there is exactly one orbit through each point of $\zeros$, up to the numbering, and by (iii) it is constant or strictly monotone. For $j\to\pm\infty$ it converges to numbers $t$ with $(t,t)\in\zeros$. If $(c_j)$ is an orbit, so is $(-c_{1-j})$.
+
+\emph{Fixed points.} Let $(t,t)\in\zeros$, $\gamma=g(t)$, $r=b(t)/\gamma$ and $v=1-t^2$. By Lemma~\ref{lem:zeros}, $g(-t)=w(t)/\gamma$, $D_1(t,t)=0$ and $G'(t)=0$ mean
+\[ \gamma+\frac{w(t)}\gamma=\Lambda-t^2,\qquad\Bigl(\frac12-t\Bigr)\frac{w(t)}{\gamma^2}+\frac t{2\gamma}=\frac12+t. \]
+These are two linear equations for $r+1/r$ and $1/r-r$ with the solution $r+1/r=2(\Is+v)/\sqrt v$, $1/r-r=2t(1-2\Is-2v)/\sqrt v$. So $t\ne0$ (for $t=0$ we would have $r=1$ and $\Is=0$),
+\begin{equation}\label{eq:r}
+ r=\frac{\Is+v-t(1-2\Is-2v)}{\sqrt v},
+\end{equation}
+and $(r+1/r)^2-(1/r-r)^2=4$ gives $(\Is+v)^2-(1-v)(1-2\Is-2v)^2=v$, that is,
+\[ (v-1+\Is)\bigl(4v^2-(3-4\Is)v+1-3\Is\bigr)=0, \]
+the equation of \cite[Proposition~8.5]{Mghirbi} and \cite[Section~4]{Lin}. Hence $t^2$ is one of the numbers $\Is$ and $\frac18\bigl(5+4\Is\pm\sqrt{(4\Is-1)(4\Is+7)}\bigr)$. For $t>0$ the three pairs $(t,r)$ are
+\[ (C,\rho),\qquad(0.854114\ldots,\,1.0726\ldots),\qquad(0.500874\ldots,\,1.7340\ldots). \]
+
+\begin{lemma}\label{lem:certificate}
+Let $z_1=4/25$. There is a piecewise linear function $h>0$ on $[-z_1,1]$, with rational nodes and values, such that $g\ge h$ and
+\begin{itemize}
+\item[(a)] $h(t)h(-t)>w(t)$ for $|t|\le z_1$;
+\item[(b)] $h^2>w$ on $[0.853,0.855]$ and $h^2>\frac{16}{25}w$ on $[0.5,0.502]$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The file \file{critical.json} contains the $167$ nodes and values of $h$. Let $D_-=D-\Lambda+1.250875\le D$. The program \file{check\_critical.py} proves (a), (b) and
+\begin{equation}\label{eq:h}
+ \frac{w(x)}{h(x)}+h(u)\le D_-(x,u),\qquad h(u)\le\tfrac12+z_1(1+u)+\tfrac12u\qquad(x,u\in[-z_1,1]).
+\end{equation}
+Let $q>\Lambda$. We show by induction on the number of vertices that every chain that ends in $u\ge-z_1$ has the last pivot at least $h(u)$. For one vertex the pivot $D_q(c_0,u)$ is affine in $c_0$. For $c_0=1$ it is at least $h(u)$ by \eqref{eq:h} at $x=1$. For $c_0=-1$ it is $\frac12+\frac12u+(q+u)$, and $q+u>z_1(1+u)$ for $u\ge-z_1$, so the second part of \eqref{eq:h} is enough.
+Now let $x$ be the label before the last one. If $x\ge-z_1$, the pivot before the last is at least $h(x)$, and the first part of \eqref{eq:h} is enough. If $x<-z_1$, the pivot before the last is at least $g_q(x)$, and by (ii) and by the chain with one vertex and $c_0=1$
+\[ \frac{w(x)}{g_q(x)}\le g_q(-x)\le D_q(1,-x)=q-\tfrac12-\tfrac12|x|. \]
+So the last pivot is at least $D_q(x,u)-q+\frac12+\frac12|x|=\frac12+|x|(1+u)+\frac12u\ge h(u)$.
+\end{proof}
+
+At the second and the third of the fixed points above, $g(t)=b(t)/r$ would be smaller than $b(t)$ and than $\frac45b(t)$, against Lemma~\ref{lem:certificate}(b). So $(t,t)\in\zeros$ only for $t=\pm C$; for the ends of optimal chains this is known, see \cite[premise~P6]{KrohnGrimberghe} and \cite[Theorem~4.2]{Lin}. On the other hand $\zeros$ is not empty: if $\Delta_0\ge\delta>0$, then every value would be at most $\Is-\delta$ by \eqref{eq:decomposition} below.
+The limits of an orbit are fixed points, so $(C,C)$ and $(-C,-C)$ are in $\zeros$. With
+\[ g_0:=\frac{b(C)}\rho=0.25775\ldots,\qquad p_0:=\rho\,b(C)=0.22176\ldots \]
+this means
+\begin{equation}\label{eq:fixed}
+\begin{gathered}
+ g(C)=g_0,\quad g(-C)=p_0,\quad g'(C)=\tfrac12-C,\quad g'(-C)=\tfrac12+C,\quad R(C)=\rho,\\
+ p_0+g_0=\Lambda-C^2,\qquad(C+\tfrac12)g_0+(C-\tfrac12)p_0=\tfrac12C.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:boxes}
+\begin{itemize}
+\item[(i)] $\zeros$ has no point $(x,u)$ with $x\le0\le u$, and none with $|x|\le z_1$ or $|u|\le z_1$.
+\item[(ii)] There is $x_*\in(0,1)$ such that $\zeros$ is contained in the union of the three sets
+\[ \Omega_1=(x_*,1]\times(0,1],\qquad\Omega_2=(0,x_*)\times(-x_*,0),\qquad\Omega_3=[-1,0)\times[-1,-x_*). \]
+\item[(iii)] $R\ge\rho$ on $[z_1,C]$.
+\item[(iv)] Every orbit that is not constant decreases from $C$ to $-C$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) If $|x|\le z_1$, then $G(x)>0$ by Lemma~\ref{lem:certificate}(a), against Lemma~\ref{lem:zeros}(i); the same for $u$. Let $x=-z\le0$ and $u=z'\ge0$. By \eqref{eq:G}, $p(-z)\le g(z)$, and $g$ lies below its tangent at $C$, so by \eqref{eq:fixed}
+\[ D_1(x,u)\ge\Lambda+zz'+\tfrac12(z+z')-2g_0-(C-\tfrac12)(2C-z-z')\ge\Lambda-2g_0-2C(C-\tfrac12)>0; \]
+the last number is $0.0707$ or more.
+
+(ii) By (i) the points of $\zeros$ with $u>0$ have $x>0$; they form a compact set. By Lemma~\ref{lem:zeros}(iii) their least $x$ is larger than the largest $x$ of the points with $u<0$. Take a positive $x_*$ between these two numbers. Then the points with $u>0$ are in $\Omega_1$, and those with $u<0<x$ have $x<x_*$; the symmetry $(x,u)\mapsto(-u,-x)$ gives the rest.
+
+(iii) By \eqref{eq:G} and concavity, $R(t)\ge b(t)/g(t)\ge b(t)/(g_0+(C-\frac12)(C-t))$. The function $b(t)-\rho(g_0+(C-\frac12)(C-t))$ is concave, vanishes at $C$ and is positive ($0.0024$) at $z_1$.
+
+(iv) The two limits are different and are $C$ and $-C$. An orbit that increases from $-C$ to $C$ would contain a point of $\zeros$ with $x<0<u$, since no label of an orbit vanishes.
+\end{proof}
+
+\section{The certificate and the transport of labels}\label{sec:certificate}
+
+Let a projective strategy be given. Since $X_A$ anticommutes with $Z_A$ and $X_A^2=\one-Z_A^2$, there is a self-adjoint partial isometry $F_A$ with
+\begin{equation}\label{eq:F}
+ X_A=2b(Z_A)F_A,\qquad F_Af(Z_A)=f(-Z_A)F_A,\qquad F_A^2=\one(|Z_A|<1)
+\end{equation}
+for every bounded Borel function $f$, and similarly $F_B$ for Bob. Let $\varphi\ge0$ be a continuous function on $[-1,1]$ with $\varphi(t)\varphi(-t)\ge w(t)$, and $\Delta(x,u)=D(x,u)-\varphi(x)-\varphi(-u)$. Then \eqref{eq:T} gives
+\begin{equation}\label{eq:decomposition}
+ \begin{gathered}
+ \Lambda-T=\Delta(Z_A,Z_B)+H_A+H_B,\\ H_A=\varphi(Z_A)-\tfrac12X_AW_B\ge0,\qquad H_B=\varphi(-Z_B)-\tfrac12W_AX_B\ge0.
+\end{gathered}
+\end{equation}
+Indeed, $b(t)=\kappa(t)\sqrt{\varphi(t)\varphi(-t)}$ with an even Borel function $0\le\kappa\le1$, $\kappa(\pm1)=0$. Since $\kappa$ is even, $\kappa(Z_A)F_AW_B$ is self-adjoint, and its norm is at most $1$. So with \eqref{eq:F}
+\[ \tfrac12X_AW_B=b(Z_A)F_AW_B=\varphi(Z_A)^{1/2}\,\kappa(Z_A)F_AW_B\,\varphi(Z_A)^{1/2}\le\varphi(Z_A). \]
+The proof uses only that the operators of Alice commute with those of Bob. For $\varphi=\varphi_0$ this is \cite[(5)]{Douglas} and \cite[Theorem~5.2]{Mghirbi}, see also \cite[Section~10]{KrohnGrimberghe}; then $\Delta=\Delta_0\ge0$, so $T\le\Lambda$, and $\Is$ is also the supremum over the strategies with infinite dimension and over the commuting-operator strategies.
+
+If $\Delta\ge0$ and the value of the strategy is at least $\Is-\varepsilon$, then the three expectations are at most $\varepsilon$, and $\|H_A\psi\|^2\le\|H_A\|\mean{H_A}$ gives
+\begin{equation}\label{eq:small}
+ \mean{\Delta(Z_A,Z_B)}\le\varepsilon,\qquad\|H_A\psi\|\le K\varepsilon^{1/2},\qquad\|H_B\psi\|\le K\varepsilon^{1/2},
+\end{equation}
+where $K$, here and below, stands for constants that depend neither on the strategy nor on the dimensions nor on $\varepsilon$. For $\varphi=\varphi_0$ these estimates are in \cite[(6)]{Douglas} and \cite[Corollary~5.9]{Mghirbi}.
+
+The formulas (ii) of the next lemma are, for optimal strategies, in \cite[Section~4]{Douglas}, \cite[Lemma~6.1]{Mghirbi} and \cite[(8.2) and~(8.3)]{KrohnGrimberghe}; approximate forms for a single strategy are in \cite[Section~5.1]{Douglas} and \cite[(5.15)]{Mghirbi}.
+
+\begin{lemma}[transport]\label{lem:transport}
+Let a sequence of projective strategies, in spaces of any dimension, have values $\Is-\varepsilon_n$ with $\varepsilon_n\to0$, and let the joint distributions $\mu_n$ of $(Z_A,Z_B)$ converge weakly to $\mu$. Let $\alpha$ and $\beta$ be the marginals of $\mu$. The strategies may also be commuting-operator strategies.
+\begin{itemize}
+\item[(i)] $\supp\mu\subset\zeros$.
+\item[(ii)] $\alpha(-dx)=R(x)^2\alpha(dx)$ and $\beta(-du)=R(-u)^2\beta(du)$.
+\item[(iii)] Let $(c_j)$ be the orbit through a point of $\supp\mu$. Then for every $j$ at least one of the points $(c_{j-1},c_j)$ and $(-c_j,-c_{j-1})$ is in $\supp\mu$.
+\item[(iv)] $\mu(\{(C,C),(-C,-C)\})=0$. So $\supp\mu$ contains a point of an orbit that is not constant.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We use \eqref{eq:decomposition} with $\varphi=\varphi_0$. (i) follows from $\int\Delta_0\,d\mu_n\le\varepsilon_n$. (ii) By \eqref{eq:small}, $\varphi_0(Z_A)\psi_n=\frac12X_AW_B\psi_n+O(\varepsilon_n^{1/2})$. So for a continuous function $f$
+\[ \mean{\varphi_0(Z_A)^2f(Z_A)}=\tfrac14\mean{X_Af(Z_A)X_A}+O(\varepsilon_n^{1/2})=\mean{w(Z_A)f(-Z_A)}+O(\varepsilon_n^{1/2}). \]
+In the limit $\int\varphi_0^2f\,d\alpha=\int w(x)f(-x)\,\alpha(dx)$. By (i) and Lemma~\ref{lem:zeros}(i) $\alpha$ is a measure on a compact subset of $(-1,1)$, where $\varphi_0^2=wR^2$ and $w>0$; this gives the first formula. The second one follows in the same way from $\varphi_0(-Z_B)\psi_n=\frac12W_AX_B\psi_n+O(\varepsilon_n^{1/2})$.
+
+(iii) Since $\supp\mu$ is compact, $\supp\alpha$ and $\supp\beta$ are its two projections; since $R$ is continuous and positive, (ii) shows that they are symmetric. Let $(c_{j-1},c_j)\in\supp\mu$. Then $-c_{j-1}\in\supp\alpha$, so $(-c_{j-1},u)\in\supp\mu$ for some $u$. By (i) and the symmetry of $\zeros$, $(-u,c_{j-1})\in\zeros$, hence $u=-c_{j-2}$. Now $-c_{j-2}\in\supp\beta$, so $c_{j-2}\in\supp\beta$, and $(x,c_{j-2})\in\supp\mu$ for some $x$, which is $c_{j-3}$. The induction continues in this way, and in the other direction it
+begins with $-c_j\in\supp\beta$. The case $(-c_j,-c_{j-1})\in\supp\mu$ is contained in this one, for the orbit $(-c_{1-j})$.
+
+(iv) By Lemma~\ref{lem:zeros}(iii) $\alpha(\{\pm C\})=\mu(\{\pm(C,C)\})=\beta(\{\pm C\})$; call these numbers $m_\pm$. Since $R(C)=\rho$, (ii) gives $m_-=\rho^2m_+$ and $m_+=\rho^2m_-$, so both vanish. The support of $\mu$ is not empty, and if it were contained in $\{\pm(C,C)\}$ then $\mu$ would vanish.
+\end{proof}
+
+A maximising sequence of strategies has a subsequence for which $\mu_n$ converges. So there is an orbit that is not constant.
+
+For the lower bound we need a certificate that also controls the labels beyond $\pm C$, where $\Delta_0$ may be small.
+
+\begin{lemma}\label{lem:phi}
+Let $\varphi=\varphi_0$ on $[-C,C]$ and, for $0\le y\le1-C$,
+\[ \varphi(C+y)=p_0-(C+\tfrac12)y-\rho y^2,\qquad\varphi(-C-y)=g_0-(C-\tfrac12)y-\frac{y^2}\rho . \]
+Then $\varphi$ is continuous, $\varphi\ge0$ and $\varphi(t)\varphi(-t)\ge w(t)$. The function $\Delta(x,u)=D(x,u)-\varphi(x)-\varphi(-u)$ is nonnegative, its zeros are in $\zeros$, and there is $\kappa>0$ with $\Delta(x,u)\ge\kappa(x-C)^2$ for $x\ge C$ and all $u$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:fixed} $\varphi_0(C)=p_0$ and $\varphi_0(-C)=g_0$, so $\varphi$ is continuous. The two polynomials decrease in $y$, and at $y=1-C$ they are positive ($0.0402$ and $0.1957$). By \eqref{eq:fixed}
+\[ \varphi(C+y)\varphi(-C-y)-w(C+y)=(C^2-s)y^2+\Bigl(\frac{C+\frac12}\rho+\bigl(C-\tfrac12\bigr)\rho\Bigr)y^3+y^4\ge0, \]
+because $C^2-s=0.293\ldots$. For $\Delta$ let $0\le y,y'\le1-C$.
+\begin{itemize}
+\item $|x|\le C$, $|u|\le C$: $\Delta=\Delta_0$.
+\item $x=C+y$, $|u|\le C$: by $\Delta_0(C,u)\ge0$ we have $\varphi_0(-u)\le D(C,u)-p_0$, so $\Delta\ge y(C-u)+\rho y^2\ge\rho y^2$.
+\item $x=C+y$, $u=C+y'$: by \eqref{eq:fixed} $\Delta=\rho y^2-yy'+y'^2/\rho\ge\frac14(y^2+y'^2)$. The matrix of this quadratic form has the determinant $\frac34$ and the trace $\rho+1/\rho<\frac{13}4$, so its smaller eigenvalue is larger than $\frac14$.
+\item $x=C+y$, $u=-C-y'$: $\Delta\ge\Lambda+C^2-C-2p_0>0.7$.
+\item $|x|\le C$, $u=C+y'$: by $\Delta_0(x,C)\ge0$ we have $\varphi_0(x)\le D(x,C)-g_0$, so $\Delta\ge y'(C-x)+y'^2/\rho$.
+\item $x=-C-y$, $u=C+y'$: $\Delta\ge\Lambda+C^2+C-2g_0>0$.
+\end{itemize}
+The other cases follow by the symmetry $\Delta(-u,-x)=\Delta(x,u)$. In all the cases with $x$ or $u$ outside $[-C,C]$, $\Delta$ is positive if the corresponding $y$ or $y'$ is, so the zeros of $\Delta$ are zeros of $\Delta_0$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+In this section we prove the lower half of Theorem~\ref{thm:rate}. For given effects the value is a continuous affine function of the state. So its supremum over the states of Schmidt number at most $k$ is the supremum over the vectors of Schmidt rank at most $k$, and it is enough to consider such a vector. The compressions of the effects to the supports of its two reduced states are effects on spaces of dimension at most $k$ and give the same value; for a given state the value is affine in each effect, so we may replace the effects one after the other by projectors without decreasing it. So it is enough to consider a projective strategy on
+$\mathbb C^k\otimes\mathbb C^k$ with a value of at least $\Is-\varepsilon$, $\varepsilon>0$, and to show that there are $\varepsilon_1>0$ and $K$, independent of $k$ and of the strategy, such that for $\varepsilon\le\varepsilon_1$
+\begin{equation}\label{eq:goal}
+ k\ge L-K,\qquad L:=\frac{\ln(1/\varepsilon)}{\ln(1/\rho)}.
+\end{equation}
+Let $0<c\le\min(\varepsilon_1,\rho^K)$. If $\Is-\beta_k$ were smaller than $c\rho^k$, we could take an $\varepsilon>0$ with $\Is-\beta_k\le\varepsilon<c\rho^k$. Then $\varepsilon\le\varepsilon_1$ and $\varepsilon=\rho^L\ge\rho^{K}\rho^k\ge c\rho^k$, a contradiction; this includes the case $\beta_k=\Is$.
+
+We write $\psi$ as a $k\times k$ matrix $M$, with the rows for Alice, so that $(P\otimes Q)\psi$ is $PMQ^{\mathsf T}$ and the Hilbert--Schmidt norm $\|M\|_2$ is $1$. Let $\sigma_1(M)\ge\sigma_2(M)\ge\dots$ be the singular values. We use $|\sigma_i(M+N)-\sigma_i(M)|\le\|N\|_2$ and $\sigma_i(PMQ)\le\|P\|\,\sigma_i(M)\,\|Q\|$. In the rest of this section $\varphi$ and $\Delta$ are those of Lemma~\ref{lem:phi};
+\eqref{eq:small} holds for them. (A comparison of the singular values of two blocks of the state is also used in \cite[Section~6.4]{YangQian}, for another inequality.)
+
+\emph{Step 1: rows.} Let $P_+=\one(Z_A>0)$ and $P_-=\one(Z_A<0)$. Then for all $i$
+\begin{equation}\label{eq:rows}
+ \sigma_i(P_-M)\ge\rho\,\sigma_i(P_+M)-K\varepsilon^{1/2}.
+\end{equation}
+Let $a=\frac12(1+C)$, $P_a=\one(0<Z_A\le a)$ and $S=\varphi/b$ on $(0,a]$. By \eqref{eq:small} and \eqref{eq:F}, $\varphi(Z_A)M=b(Z_A)F_AMW_B^{\mathsf T}+O(\varepsilon^{1/2})$. Since $b\ge b(a)>0$ on $(0,a]$, this gives
+\[ S(Z_A)P_aM=P_aF_AP_-MW_B^{\mathsf T}+O(\varepsilon^{1/2}), \]
+and the $i$-th singular value of the right-hand side is at most $\sigma_i(P_-M)+K\varepsilon^{1/2}$. On the left write $S=\max(S,\rho)-(\rho-S)_+$. The matrix $M'=\max(S,\rho)(Z_A)P_aM$ has $M'^\dagger M'\ge\rho^2(P_aM)^\dagger P_aM$, so $\sigma_i(M')\ge\rho\,\sigma_i(P_aM)$. The other term is small. On $[z_1,C]$ it vanishes by Lemma~\ref{lem:boxes}(iii). On $[C,a]$ the function $S$ is smooth with $S(C)=\rho$, so $(\rho-S(t))_+\le K(t-C)$, while
+$\Delta\ge\kappa(t-C)^2$ by Lemma~\ref{lem:phi}. On $[0,z_1]$ it is at most $1$, and $\Delta$ has no zeros with $|x|\le z_1$, so it is bounded below there by a positive constant. Hence $\|(\rho-S)_+(Z_A)P_aM\|_2^2\le K\mean{\Delta(Z_A,Z_B)}\le K\varepsilon$. Finally $\|P_+M-P_aM\|_2^2=\mean{\one(Z_A>a)}\le\varepsilon/(\kappa(a-C)^2)$. This proves \eqref{eq:rows}.
+
+\emph{Step 2: columns.} Let $Q_+=\one(Z_B>0)$ and $Q_-=\one(Z_B<0)$. Then
+\begin{equation}\label{eq:columns}
+ \sigma_i(MQ_+^{\mathsf T})\ge\rho\,\sigma_i(MQ_-^{\mathsf T})-K\varepsilon^{1/2}.
+\end{equation}
+This is \eqref{eq:rows} after the exchange of the parties with $Z_A\to-Z_B$, $Z_B\to-Z_A$, $X_A\leftrightarrow X_B$, $W_A\leftrightarrow W_B$, which leaves $T$ invariant.
+
+\emph{Step 3: blocks.} Let $M_j$ be the part of $M$ whose labels are in the set $\Omega_j$ of Lemma~\ref{lem:boxes}(ii), $j=1,2,3$. The union of the three sets is open in $[-1,1]^2$ and contains the zeros of $\Delta$, so $\Delta$ is bounded below by a positive constant outside it, and $\|M-M_1-M_2-M_3\|_2\le K\varepsilon^{1/2}$. The three sets have disjoint projections on both axes. So the singular values of a sum of some of the $M_j$ are those of the terms, taken together, and up to $K\varepsilon^{1/2}$ in norm
+\[ P_+M=M_1+M_2,\qquad P_-M=M_3,\qquad MQ_+^{\mathsf T}=M_1,\qquad MQ_-^{\mathsf T}=M_2+M_3. \]
+Let $n_j(\sigma)$ be the number of the $i$ with $\sigma_i(M_j)\ge\sigma$. By \eqref{eq:rows} and \eqref{eq:columns} there is $\delta=K\varepsilon^{1/2}$ such that, whenever $\rho\sigma>\delta$,
+\[ n_3(\rho\sigma-\delta)\ge n_1(\sigma)+n_2(\sigma),\qquad n_1(\rho\sigma-\delta)\ge n_2(\sigma)+n_3(\sigma). \]
+The sum of the two inequalities is, for $m=n_1+n_3$,
+\begin{equation}\label{eq:count}
+ m(\rho\sigma-\delta)\ge m(\sigma)+2n_2(\sigma).
+\end{equation}
+
+\emph{Step 4: the centre has weight.} There are $\varepsilon_0,\kappa_0>0$ with $\|M_2\|_2^2\ge\kappa_0$ whenever $\varepsilon\le\varepsilon_0$. Otherwise there is a sequence of strategies as in Lemma~\ref{lem:transport}, after the choice of a subsequence, with $\mu_n(\Omega_2)\to0$. Since $\Omega_2$ is open, $\mu(\Omega_2)=0$ and $\supp\mu$ does not meet $\Omega_2$. By Lemma~\ref{lem:transport}(iv) there is an orbit through a point of $\supp\mu$ that is not constant. By Lemma~\ref{lem:boxes} it decreases from $C$ to $-C$ and has a point
+$(c_{j-1},c_j)$ with $c_{j-1}>0>c_j$; this point and $(-c_j,-c_{j-1})$ are in $\Omega_2$. One of them is in $\supp\mu$ by Lemma~\ref{lem:transport}(iii), a contradiction.
+
+\emph{Step 5: conclusion.} Let $\varepsilon\le\varepsilon_0$. Since $\sum_{i\ge1}1/(2i^2)<1$, there is an $i\ge1$ with $\sigma_i(M_2)^2\ge\kappa_0/(2i^2)$. So $n_2(\sigma^{(0)})\ge i$ for $\sigma^{(0)}=(\kappa_0/2)^{1/2}/i$. Put $\sigma^{(l+1)}=\rho\sigma^{(l)}-\delta$; then $\sigma^{(l)}\ge\rho^l\sigma^{(0)}-\delta/(1-\rho)$, and \eqref{eq:count} gives $m(\sigma^{(l)})\ge2il$ as long as $\sigma^{(l)}>0$. The rank of $M$ is at least
+the number of singular values of $M_1+M_2+M_3$ that are larger than $K\varepsilon^{1/2}$. So $k\ge2il$ for every $l\ge0$ with $\rho^l\sigma^{(0)}\ge K\varepsilon^{1/2}$, with another $K$. Since $\varepsilon^{1/2}=\rho^{L/2}$, the largest such $l$ gives
+\[ k\ge i\Bigl(L-\frac{2\ln i+K}{\ln(1/\rho)}\Bigr)=:f(i); \]
+if there is no such $l$, then the right-hand side is not positive and the bound is trivial. Also $k\ge i$, because $M_2$ has rank at least $i$. For $i=1$ we have \eqref{eq:goal}. The function $f$ is concave, and for small $\varepsilon$ both $f(2)=2L-K$ and $f(L)=L(L-(2\ln L+K)/\ln(1/\rho))$ are at least $L$; so $k\ge L$ for $2\le i\le L$. For $i>L$ we have $k\ge i>L$. This proves \eqref{eq:goal} and the lower half of Theorem~\ref{thm:rate}.
+
+\section{Convergence of the orbits, and the upper bound}\label{sec:upper}
+
+Let $(c_j)$ be an orbit that is not constant, and $\gamma_j=g(c_j)$. By Lemma~\ref{lem:zeros}, $g(-c_j)=w(c_j)/\gamma_j$, $g'(c_j)=\frac12-c_{j-1}$ and $g'(-c_j)=\frac12+c_{j+1}$, so $G'(c_j)=0$ and $D_1(c_j,c_{j+1})=0$ give
+\begin{equation}\label{eq:map}
+ c_{j+1}=\frac1{\gamma_j}\Bigl(\bigl(\tfrac12-c_{j-1}\bigr)\frac{w(c_j)}{\gamma_j}+\frac{c_j}2\Bigr)-\frac12,\qquad
+ \gamma_{j+1}=D(c_j,c_{j+1})-\frac{w(c_j)}{\gamma_j}.
+\end{equation}
+So the points $(c_{j-1},c_j,\gamma_j)$ are an orbit of a smooth map $\Phi:(c,c',\gamma)\mapsto(c',c'',\gamma')$. The point $(C,C,g_0)$ is a fixed point. This is the recurrence of \cite[Section~3]{KrohnGrimberghe} in the coordinates of \cite[Section~6]{Lin}, where (i) and (iii) of the next lemma are also proved.
+
+\begin{lemma}\label{lem:hyperbolic}
+\begin{itemize}
+\item[(i)] For the differential form $\omega=d\gamma-(\frac12-c)\,dc'$ we have $\Phi^*\omega=(w(c')/\gamma^2)\,\omega$.
+\item[(ii)] On vectors with $\omega=0$ the derivative of $\Phi$ is $dc''=\tau\,dc'-(w(c')/\gamma^2)\,dc$ with
+\begin{equation}\label{eq:tau}
+ \tau=\frac1{2\gamma}-\frac{(\frac12-c)c'}{\gamma^2}-\frac{2(\frac12-c)^2w(c')}{\gamma^3}.
+\end{equation}
+\item[(iii)] At $(C,C,g_0)$ the derivative of $\Phi$ has the eigenvalues $\rho^2$, $\lambda$ and $\rho^2/\lambda$, where $\lambda>2$ is the larger root of $X^2-\tau_0X+\rho^2$ and $\tau_0=5.98535960\ldots$ is the value of $\tau$; $\lambda=5.83798406\ldots$ and $\rho^2/\lambda=0.14737553\ldots$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) By \eqref{eq:map}, $d\gamma'=-(c''+\frac12)dc'-(c'-\frac12)dc''-\frac{w'(c')}\gamma dc'+\frac{w(c')}{\gamma^2}d\gamma$, and the formula for $c''$ says $c''+\frac12+\frac{w'(c')}\gamma=(\frac12-c)\frac{w(c')}{\gamma^2}$, because $w'(c')=-\frac12c'$. (ii) is a direct computation with $d\gamma=(\frac12-c)dc'$. (iii) At the fixed point $w(C)/g_0^2=\rho^2$. By (i) $\omega$ is an eigenvector of the transposed derivative with the eigenvalue $\rho^2$, and by (ii) the characteristic polynomial on the kernel of $\omega$ is $X^2-\tau_0X+\rho^2$. Since $\tau_0>2+\rho^2$, its values at $1$ and at $2$ are negative.
+\end{proof}
+
+So the fixed point is hyperbolic and $\Phi$ is a local diffeomorphism there. A sequence of points $(c_{j-1},c_j,\gamma_j)$ that converges to it for $j\to-\infty$ lies, for $j\le j_0$, on the local unstable manifold, which is a curve, and converges exponentially: $C-c_j\le K\lambda^{j}$ for $j\le0$ (now $K$ depends on the orbit). By the symmetry $(c_j)\mapsto(-c_{1-j})$ the same holds at $-C$ for $j\to\infty$.
+
+Define $y_j>0$ by $y_{j-1}=R(c_{j-1})y_j$, that is, $y_{j+1}=R(-c_j)y_j$. The function $R$ is Lipschitz near $\pm C$, because $g$ is concave and positive, and $R(c_j)\to\rho$ for $j\to-\infty$, $R(-c_j)\to\rho$ for $j\to\infty$, both exponentially. So $y_j\rho^{-|j|}$ is bounded and bounded away from $0$. Since $\Delta_0(c_{j-1},c_j)=0$ and $\varphi_0=bR$,
+\begin{equation}\label{eq:eigen}
+ D(c_{j-1},c_j)\,y_j=\varphi_0(c_{j-1})y_j+\varphi_0(-c_j)y_j=b(c_{j-1})y_{j-1}+b(c_j)y_{j+1}.
+\end{equation}
+With $\sum_jy_j^2=1$, this says that the strategy \eqref{eq:ideal} has $\mean{T}=\Lambda$:
+\begin{equation}\label{eq:idealvalue}
+ \mean{T}=\sum_j\Bigl(c_{j-1}c_j+\tfrac12(c_{j-1}-c_j)\Bigr)y_j^2+2\sum_jb(c_j)y_jy_{j+1}=\Lambda.
+\end{equation}
+
+\emph{The upper bound.} We cut the chain, as in \cite[Proposition~7.12]{Mghirbi}. Let $k\ge2$, $k=l+l'$ with $|l-l'|\le1$. Take the vertices $-l<j\le l'$ and replace the two end labels $c_{-l}$ and $c_{l'}$ by $1$ and $-1$. The matrix $J$ of this chain is $k\times k$, and by Lemma~\ref{lem:chains} its largest eigenvalue is at most $1+\beta_k$. For the vector $y$ of the $y_j$ on these vertices \eqref{eq:eigen} gives
+\[ y^{\mathsf T}(\Lambda-J)y\le K\bigl(y_{-l}^2+y_{-l+1}^2+y_{l'}^2+y_{l'+1}^2\bigr)\le K\rho^k, \]
+because only the two diagonal elements at the ends differ and only the two edges at the cuts are missing. Since $|y|^2\ge y_1^2>0$, we get $\Is-\beta_k\le K\rho^k$. For $k=1$ this is trivial. This completes the proof of Theorem~\ref{thm:rate}.
+
+\section{There is only one orbit}\label{sec:unique}
+
+\begin{proposition}\label{prop:unique}
+Up to the numbering there is exactly one orbit that is not constant. It can be numbered so that $c_{1-j}=-c_j$ for all $j$, and then $\frac3{10}<c_0<0.378$. So $\zeros=\{(C,C),(-C,-C)\}\cup\{(c_{j-1},c_j):j\in\ZZ\}$.
+\end{proposition}
+
+In floating point $c_0=0.37698937\ldots$, see Table~\ref{tab:ideal}. This proposition can also be deduced from the interval computations of Krohn-Grimberghe \cite[Theorem~4.1 and Section~7]{KrohnGrimberghe} and of Lin \cite[Proposition~6.6]{Lin}, who show, in order to characterise the number $\Is$, that every connection between the two ends of the chain is symmetric and that there is only one; uniqueness of the optimal strategy is not claimed there. The following proof is independent of them and is reduced to a property of one function of one variable, which we need again in Section~\ref{sec:smooth}.
+
+\emph{The unstable curve.} All the orbits that are not constant decrease from $C$. So by Section~\ref{sec:upper} their points $(c_{j-1},c_j,\gamma_j)$ with $j\le j_0$ are on the same arc: the part of the local unstable manifold of $(C,C,g_0)$ with $c'<C$. Let $\Gamma$ be the union of the images of this arc under the iterates of $\Phi$; the points $(c_{j-1},c_j,\gamma_j)$ of all the orbits that are not constant are on $\Gamma$. Along $\Gamma$ we use the coordinates $\eta=C-c'$, $\xi=C-c$ and the derivative
+$\pi=dc/dc'$. The unstable direction is in the kernel of $\omega$, and by Lemma~\ref{lem:hyperbolic}(i) $\omega$ vanishes on all of $\Gamma$: going back along $\Gamma$ the factors $w/\gamma^2$ are close to $\rho^2<1$, and the tangent vectors shrink (see also \cite[(6.8)]{Lin}). Hence along $\Gamma$, by Lemma~\ref{lem:hyperbolic}(ii),
+\begin{equation}\label{eq:pi}
+ \frac{d\gamma}{dc'}=\tfrac12-c,\qquad \pi'=\frac{dc'}{dc''}=\frac1{\tau-(w(c')/\gamma^2)\,\pi},
+\end{equation}
+where $\pi'$ belongs to the image of the point with $\pi$. As long as $\pi>0$, $\xi$ increases with $\eta$, so the first equation gives
+\begin{equation}\label{eq:theta}
+ \gamma=g_0+(C-\tfrac12)\eta-\theta,\qquad0\le\theta=\int_0^\eta\xi\,d\eta\le\xi\eta .
+\end{equation}
+
+\emph{Near the fixed point.} In a neighbourhood of the fixed point $\xi/\eta$ and $\pi$ are close to $1/\lambda<\frac12$, so $0\le\xi/\eta\le1$ and $0\le\pi\le\frac12$. The program \file{check\_unique.py} uses start values of $\eta$ between $\eta_1=1.52\times10^{-6}$ and $\eta_2=9.12\ldots\times10^{-6}$. Let $\Gamma_0$ be the initial part of $\Gamma$, from the fixed point to the first point with $\eta=\eta_2$. (Later parts of $\Gamma$ can come back to small $\eta$; they are not used here.) The program proves with interval arithmetic: if a point with $0<\eta\le\eta_2$ satisfies these bounds and \eqref{eq:theta}, then its image satisfies the bounds too, and after $12$ such steps
+\begin{equation}\label{eq:near}
+ 0.17127<\xi/\eta<0.17132,\qquad0.17125<\pi<0.17134 .
+\end{equation}
+So if the bounds hold on $\Gamma$ up to a point with $\eta\le\eta_2$, then they hold up to its image, and $\eta$ increases up to there, because $\pi$ is positive and finite. They hold near the fixed point, so they hold on $\Gamma_0$. With a point of $\Gamma_0$ also all its preimages on $\Gamma$ are in $\Gamma_0$, so the points of $\Gamma_0$ satisfy \eqref{eq:near}, and $\eta$ is multiplied by more than $5.8$ at each step. In particular $\Gamma_0$ is a graph over $\eta$.
+
+\emph{One period.} The number $\eta_2$ is larger than the $\eta$ of the image of the point of $\Gamma_0$ with $\eta=\eta_1$. So every orbit that is not constant has a point on $\Gamma_0$ with $\eta\in[\eta_1,\eta_2]$: take the first point with $\eta\ge\eta_1$; the point before it is on $\Gamma_0$ and has $\eta<\eta_1$, and on $\Gamma_0$ the $\eta$ of the image increases with $\eta$. The program follows the points of the arc $\eta_1\le\eta\le\eta_2$ of $\Gamma_0$ for $8$ steps, with interval arithmetic for $1785$ small arcs and for every $\Is$ in the interval \eqref{eq:interval}. It proves that $\pi$ is positive and finite in all the steps. So all the labels are monotone functions of the start value. Let $t$ and $-Q$ be the last two labels, $c=t$ and $c'=-Q$ after the $8$ steps. When $\eta$ increases from $\eta_1$ to
+$\eta_2$, $t$ decreases from a number above $0.55$ to a number between $-4/25$ and $4/25$, and $Q$ increases from a positive number. So $Q$ is a decreasing function $Q(t)$ with $dQ/dt=-1/\pi(t)$, where $\pi(t)=dc/dc'$ at the last point. The program also proves, for every $\Is$ in the interval \eqref{eq:interval}, that $Q$ maps $[4/25,0.378]$ into its domain, and
+\begin{itemize}
+\item[(0)] $Q(0.378)<0.378$;
+\item[(A)] $Q(Q(t))<t$ for $4/25\le t\le3/10$;
+\item[(B)] $\pi(t)\,\pi(Q(t))<1$, that is, $(Q\circ Q)'(t)>1$, for $3/10\le t\le0.378$.
+\end{itemize}
+
+\begin{proof}[Proof of Proposition~\ref{prop:unique}]
+An orbit that is not constant exists by Lemma~\ref{lem:transport}. Let $(c_j)$ be one. It has a point on $\Gamma_0$ with $\eta\in[\eta_1,\eta_2]$, and so two consecutive labels $t$ and $-Q(t)$ for one of the $t$ above. By Lemma~\ref{lem:boxes}(i) no label is in $[-4/25,4/25]$. Hence $t>4/25$, and $Q(t)>4/25$ because $Q(t)>0$. We number the orbit so that $c_0=t$, $c_1=-Q(t)$; these are the labels at the change of sign. The orbit $(-c_{1-j})$ is not constant either, and its labels at the change of sign are $Q(t)$ and $-t$. The same argument applied to it gives
+$Q(Q(t))=t$. We may assume $t\le Q(t)$; otherwise we exchange the two orbits. Then $t<0.378$ by (0), since $Q$ is decreasing, and there is exactly one $t_0\in[t,0.378)$ with $Q(t_0)=t_0$. By (A), $t_0>3/10$. If $t<t_0$, then $Q(Q(t))<t$, by (A) for $t\le3/10$, and for $t\ge3/10$ by (B) and $Q(Q(t_0))=t_0$; this is a contradiction. So $t=Q(t)=t_0$. An orbit is determined by one of its points, so the orbit is unique, and it is equal to $(-c_{1-j})$. The formula for $\zeros$ follows from
+Lemma~\ref{lem:zeros}(iv).
+\end{proof}
+
+\section{The critical function near the orbit}\label{sec:smooth}
+
+For Theorem~\ref{thm:robust} we need to know how fast $\Delta_0$ grows near its zeros. From now on $(c_j)$ is the orbit of Proposition~\ref{prop:unique}. The definitions of $D_1$, $p$ and $G$ give the identity
+\begin{equation}\label{eq:GG}
+ \frac{G(u)}{g(-u)}=\frac{G(x)}{g(x)}+D_1(-u,-x)-D_1(x,u)\qquad(x,u\in[-1,1]),
+\end{equation}
+because the two fractions are $g(u)-p(-u)$ and $g(-x)-p(x)$. We call $x$ a \emph{predecessor} of $u$ if $D_1(x,u)=0$. Every $u\in[-1,1]$ has a predecessor in $[-1,1]$; this is the first half of the proof of Lemma~\ref{lem:zeros}(iv). If $g$ is differentiable at $u\in(-1,1)$, then $x=\frac12-g'(u)$ is the only one, because $D_1(x,\cdot)\ge0$ vanishes at $u$. So $c_{j-1}$ is the only predecessor of $c_j$, and $C$ is the only predecessor of $C$.
+
+\begin{lemma}\label{lem:smooth}
+\begin{itemize}
+\item[(i)] There is an interval $N=[C-r_0,C+r_0]\subset(0,1)$, $r_0>0$, on which $g$ is smooth, and a smooth function $\chi:N\to N$ with $\chi(C)=C$, $0<\chi'\le\frac12$ and
+\begin{equation}\label{eq:chi}
+ g'(u)=\tfrac12-\chi(u),\qquad D_1(\chi(u),u)=0,\qquad D_1(x,u)\ge\tfrac12(x-\chi(u))^2\qquad(x,u\in N).
+\end{equation}
+\item[(ii)] $g$ is smooth near every $c_j$, and the numbers $\pi_j:=-g''(c_j)$ satisfy $\pi_j>0$ and $\pi_j\pi_{2-j}<1$.
+\item[(iii)] For every $j$ there is $\kappa_j>0$ with $\Delta_0(x,u)\ge\kappa_j\bigl((x-c_{j-1})^2+(u-c_j)^2\bigr)$ in a neighbourhood of $(c_{j-1},c_j)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) The local unstable manifold of the fixed point $(C,C,g_0)$ of $\Phi$ is a smooth curve. Its tangent at the fixed point is the eigenvector for $\lambda$, so it has the form $(\chi(t),t,\hat g(t))$, $t\in N$, with $\chi(C)=C$, $\chi'(C)=1/\lambda$ and $\hat g(C)=g_0$; for small $r_0$ we have $0<\chi'\le\frac12$. As in Section~\ref{sec:unique} $\omega$ vanishes on it, that is, $\hat g'=\frac12-\chi$. The curve is invariant: $\Phi$ maps the point with $t=\chi(u)$ to the point with $t=u$. So by \eqref{eq:map} the function
+\[ \hat D(x,u)=D(x,u)-\frac{w(x)}{\hat g(x)}-\hat g(u) \]
+and its derivative $\partial_x\hat D$ vanish at $x=\chi(u)$. The derivative of the second equation with respect to $u$ is $-(w/\hat g)''(\chi(u))\,\chi'(u)=1$. So $\partial_x^2\hat D$, which depends on $x$ only, is $\lambda$ at $x=C$, and for small $r_0$ we have $\hat D(x,u)\ge\frac12(x-\chi(u))^2$ on $N\times N$. We show that $g=\hat g$ near $C$; then (i) follows with a smaller $r_0$. The number $w/(g\hat g)$ is $\rho^2$ at $C$, so we may assume $w/(g\hat g)\le\rho_1<1$ on $N$.
+
+\emph{$g\le\hat g$ on $N$.} Let $u\in N$, $s_0=u$ and $s_{n+1}=\chi(s_n)$. From $D_1(s_{n+1},s_n)\ge0=\hat D(s_{n+1},s_n)$ we get
+\[ (g-\hat g)(s_n)\le\Bigl(\frac{w}{g\hat g}\,(g-\hat g)\Bigr)(s_{n+1}). \]
+If $(g-\hat g)(u)$ were positive, then $(g-\hat g)(s_n)\ge\rho_1^{-n}(g-\hat g)(u)$ would be unbounded.
+
+\emph{$g\ge\hat g$ near $C$.} Let $e=\hat g-g\ge0$ on $N$, and suppose that $e>0$ at points that converge to $C$. Starting from each of these points $u_0$ we choose $u_{-1},u_{-2},\dots$ such that $u_{i-1}$ is a predecessor of $u_i$. As long as $u_{i-1},u_i\in N$, the definitions give
+\begin{equation}\label{eq:e}
+ e(u_i)=\frac{w}{g\hat g}(u_{i-1})\,e(u_{i-1})-\hat D(u_{i-1},u_i).
+\end{equation}
+So $e(u_{i-1})\ge\rho_1^{-1}e(u_i)$, and the sequence must leave $N$. The number of steps until then tends to infinity for $u_0\to C$, because $C$ is the only predecessor of $C$ and the relation $D_1(x,u)=0$ is closed. We shift the numbering so that $u_0$ is the first point outside $N$ and $u_1,\dots,u_M$ are in $N$, with $M\to\infty$, and take the limit of a subsequence. The result is a sequence $(u_i)_{i\in\ZZ}$ in $[-1,1]$ with $D_1(u_{i-1},u_i)=0$ for all $i$, $u_i\in N$ for $i\ge1$ and $u_0\ne C$.
+
+We study it for $i\to\infty$. By \eqref{eq:e}, $e(u_i)\le\rho_1e(u_{i-1})$ for $i\ge2$, and $(u_{i-1}-\chi(u_i))^2\le2\hat D(u_{i-1},u_i)\le2e(u_{i-1})$. Since $\chi'\le\frac12$,
+\begin{equation}\label{eq:shadow}
+ |u_{i-1}-C|\le\tfrac12|u_i-C|+\bigl(2\hat D(u_{i-1},u_i)\bigr)^{1/2}.
+\end{equation}
+By iteration $(u_i-C)^2\le Ke(u_i)$, so $u_i\to C$ exponentially fast. Moreover, for $t\in N$,
+\begin{equation}\label{eq:Gup}
+ \frac{G(t)}{g(t)}=g(-t)-\frac{w(t)}{\hat g(t)-e(t)}\le K(t-C)^2-\frac{e(t)}K,
+\end{equation}
+because $g(-t)\le p_0+(\frac12+C)(C-t)$ by concavity and \eqref{eq:fixed}, and $w/\hat g$ has at $C$ the value $p_0$ and the derivative $-\frac12-C$. The factor in \eqref{eq:e} converges to $\rho^2$ exponentially fast and the last term is not positive, so $\rho^{-2i}e(u_i)$ has a limit $e_\infty\ge0$.
+
+If $e_\infty>0$, then \eqref{eq:e} shows $\hat D(u_{i-1},u_i)=o(\rho^{2i})$, so $(u_i-C)^2=o(\rho^{2i})$ by \eqref{eq:shadow}, and the right-hand side of \eqref{eq:Gup} is negative at $u_i$ for large $i$. This contradicts $G\ge0$.
+
+If $e_\infty=0$, then \eqref{eq:Gup} gives $G(u_i)=o(\rho^{2i})$. But \eqref{eq:GG} at $(x,u)=(u_{i-1},u_i)$ gives $(G/g)(u_i)\ge R(u_i)^2\,(G/g)(u_{i-1})$, and $R(u_i)^2\to\rho^2$ exponentially fast. So $G(u_i)=0$ for all $i\in\ZZ$. Then \eqref{eq:GG} gives $D_1(-u_i,-u_{i-1})=0$, and $v=v'$ in \eqref{eq:Delta0}, so $\Delta_0(u_{i-1},u_i)=0$ for all $i$. Hence $(u_i)$ is an orbit with $u_i\to C$ for $i\to\infty$ and $u_0\ne C$, against Lemma~\ref{lem:boxes}(iv).
+
+(ii) \emph{One step.} Let $g$ be smooth near $c_j$ with $p''(c_j)<0$. For $u\to c_{j+1}$ the predecessors of $u$ converge to $c_j$, and near $c_j$ the function $x\mapsto D(x,u)-p(x)$ is strictly convex. So every $u$ near $c_{j+1}$ has exactly one predecessor $X(u)$, the solution near $c_j$ of $u+\frac12+p'(X)=0$. It is a smooth function of $u$, and so is $g(u)=D(X(u),u)-p(X(u))$; we have $g'=\frac12-X$ and $g''(c_{j+1})=-X'(c_{j+1})=1/p''(c_j)$. So $g$ is smooth near $c_{j+1}$ and $\pi_{j+1}=-1/p''(c_j)>0$.
+
+For $j\to-\infty$ the $c_j$ are in $N$, the points $(\frac12-g'(t),t,g(t))$ with $t$ near $c_j$ are on $\Gamma$ by (i), and $\pi_j$ is the number $\pi$ of Section~\ref{sec:unique} at $(c_{j-1},c_j,\gamma_j)$. Suppose that this is so for some $j\le0$. By \eqref{eq:map} $\Phi$ maps the point with the parameter $t$ to $(t,c'',\cdot)$ with $c''=-\frac12-p'(t)$. So $-p''(c_j)=dc''/dc'$ is the reciprocal of the number $\pi$ at the next point $(c_j,c_{j+1},\gamma_{j+1})$ of $\Gamma$, and the computation of Section~\ref{sec:unique} shows that this $\pi$ is positive and finite as long as $j+1\le1$. Hence $p''(c_j)<0$, the step applies, and the assumption holds for $j+1$. So $g$ is smooth near $c_j$, and $\pi_j>0$, for all $j\le1$. For $j\ge1$ suppose that $g$ is smooth near the $c_i$ with $i\le j$. Then $G(t)/g(t)=g(-t)-p(t)$ is smooth near $c_j$, because $-c_j=c_{1-j}$. It has there the least value $0$, so $-p''(c_j)\ge-g''(c_{1-j})=\pi_{1-j}>0$, and the step applies again. So $g$ is smooth near all the $c_j$, all the $\pi_j$ are positive, and
+\[ \alpha_j:=\Bigl(\frac Gg\Bigr)''(c_j)=-\pi_{1-j}+\frac1{\pi_{j+1}}\ge0\qquad(j\in\ZZ). \]
+By statement (B) of Section~\ref{sec:unique} at $t=t_0=c_0$ we have $\pi_1^2<1$, so $\alpha_0>0$. On the curve $x=X(u)$ near $u=c_{j+1}$ the last term of \eqref{eq:GG} vanishes and the one before it is nonnegative; the second derivatives at $c_{j+1}$ give $\alpha_{j+1}/R(c_{j+1})^2\ge\alpha_j\pi_{j+1}^2$. So $\alpha_j>0$, that is, $\pi_{j+1}\pi_{1-j}<1$, for all $j\ge0$; these are all the products $\pi_i\pi_{2-i}$.
+
+(iii) By \eqref{eq:Delta0} $2\Delta_0(x,u)\ge D_1(x,u)+D_1(-u,-x)$. Both terms are nonnegative and vanish at $(c_{j-1},c_j)$, and there their matrices of second derivatives are
+\[ \begin{pmatrix}1/\pi_j&-1\\-1&\pi_j\end{pmatrix},\qquad\begin{pmatrix}\pi_{2-j}&-1\\-1&1/\pi_{2-j}\end{pmatrix}. \]
+The determinant of the sum is $(1-m)^2/m$ with $m=\pi_j\pi_{2-j}<1$, so the sum is positive definite.
+\end{proof}
+
+In floating point $\pi_1=0.99602$: the products in (ii) are close to $1$ at the centre of the chain, $\pi_1^2=0.99205$ and $\pi_0\pi_2=0.97687$, and small far from it.
+
+\section{Uniqueness of the optimal strategy}\label{sec:selftest}
+
+As before $(c_j)$ is the orbit of Proposition~\ref{prop:unique}, and $(y_j)$ is the sequence of Section~\ref{sec:upper}, with $\sum_jy_j^2=1$. The symmetry of the orbit and $R(-t)=1/R(t)$ give $y_{2-j}=y_j$. We call the numbers $j\in\ZZ$ vertices, and let $(x_j,u_j)$ be the labels of the vectors $a_j$, $b_j$ in \eqref{eq:ideal}:
+\[ (x_j,u_j)=(c_{j-1},c_j)\ \text{ for odd }j,\qquad(x_j,u_j)=(-c_j,-c_{j-1})=(c_{1-j},c_{2-j})\ \text{ for even }j. \]
+Each point of $\zeros$ except $\pm(C,C)$ is $(x_j,u_j)$ for exactly one vertex. The $x_j$ are distinct, and so are the $u_j$. Let
+\[ (U_j^A,U_j^B)=(W_A,F_B)\ \text{ for odd }j,\qquad(U_j^A,U_j^B)=(F_A,W_B)\ \text{ for even }j. \]
+
+\begin{lemma}\label{lem:optimal}
+Let $A_x$, $B_y$ be projectors on a Hilbert space with $A_xB_y=B_yA_x$ and let $\psi$ be a unit vector with the value $\Is$. Put $\psi_j=\one(Z_A=x_j)\one(Z_B=u_j)\psi$. Then $\psi=\sum_j\psi_j$, $\one(Z_A=x_j)\psi=\one(Z_B=u_j)\psi=\psi_j$, $\|\psi_j\|=y_j$ and
+\begin{equation}\label{eq:steps}
+ \psi_{j+1}=R(-c_j)\,U_j^AU_j^B\,\psi_j,\qquad\psi_j=R(c_j)\,U_j^AU_j^B\,\psi_{j+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:decomposition} with $\varphi=\varphi_0$ the vector $\psi$ is in the kernels of $\Delta_0(Z_A,Z_B)$, $H_A$ and $H_B$. So the joint distribution $\mu$ of $(Z_A,Z_B)$ is concentrated on $\zeros$, and by Lemma~\ref{lem:transport}(iv), for the constant sequence, on the points $(x_j,u_j)$. Since the $x_j$ are distinct and the $u_j$ are distinct, this gives the first two statements. On the vectors with $|Z_A|<1$, $H_A\psi=0$ means $R(Z_A)\psi=F_AW_B\psi$, and similarly $R(-Z_B)\psi=W_AF_B\psi$. Let $j$ be even.
+Then $x_j=-c_j$ and $x_{j+1}=c_j$. We apply $\one(Z_A=x_j)$ to the first equation and get $R(-c_j)\psi_j=F_AW_B\psi_{j+1}$ from \eqref{eq:F}, that is, the second formula in \eqref{eq:steps} with $1/R(-c_j)=R(c_j)$; $\one(Z_A=x_{j+1})$ gives the first one. For odd $j$ we have $u_j=c_j$, $u_{j+1}=-c_j$ and use the second equation in the same way. So $\|\psi_{j+1}\|=R(-c_j)\|\psi_j\|$, as for the numbers $y_j$, and $\sum_j\|\psi_j\|^2=1$.
+\end{proof}
+
+Here $(U_j^A)^2$ and $(U_j^B)^2$ act as the identity on all the vectors in question, because $W_A^2=\one$ and $F_A^2=\one(|Z_A|<1)$. In the next proof the same holds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+\emph{The sequences.} The strategy \eqref{eq:ideal} for the orbit and for $(y_j)$ has the value $\Is$ by \eqref{eq:idealvalue}. Let a strategy \eqref{eq:ideal} for some sequences $(\tilde c_j)$, $(\tilde y_j)$ have the value $\Is$ and $\tilde c_0=-\tilde c_1>0$. For it Lemma~\ref{lem:optimal} shows that its labels $(\tilde c_{j-1},\tilde c_j)$ for odd $j$ and $(-\tilde c_j,-\tilde c_{j-1})$ for even $j$ are in $\zeros$. By symmetry $(\tilde c_{j-1},\tilde c_j)\in\zeros$ for all $j$, so $(\tilde c_j)$ is an orbit. It is not constant, so $\tilde c_j=c_{j+m}$ for some $m$. Then $c_m=-c_{m+1}=c_{-m}$, and $m=0$ because the orbit is strictly monotone. Now \eqref{eq:steps} gives $\tilde y_{j+1}=R(-c_j)\tilde y_j$.
+
+\emph{Part (b) for projectors.} Let $\mathcal A$ and $\mathcal B$ be the von Neumann algebras generated by the $A_x$ and by the $B_y$; they commute. Let $\mathcal H_j$ be the closure of $\mathcal B\psi_j$. The vectors of $\mathcal H_j$ are eigenvectors of $Z_A$ with the eigenvalue $x_j$, so the $\mathcal H_j$ are mutually orthogonal. By \eqref{eq:steps} $U_j^A\psi_j$ is a multiple of $U_j^B\psi_{j+1}\in\mathcal H_{j+1}$, and $U_j^A\psi_{j+1}$ is a multiple of $U_j^B\psi_j\in\mathcal H_j$. Since $U_j^A$ commutes with $\mathcal B$, it maps
+$\mathcal H_j$ into $\mathcal H_{j+1}$ and conversely, and its square is the identity on both. So $U_j^A:\mathcal H_j\to\mathcal H_{j+1}$ is unitary. Every $\mathcal H_j$ is mapped by $F_A$ and by $W_A$ to one of its two neighbours, so $\bigoplus_j\mathcal H_j$ is invariant under $\mathcal A$ and $\mathcal B$; it contains $\psi$, and it is contained in $\mathcal H_\psi$, so it is $\mathcal H_\psi$. Let $K_1^A=\one$, $K_{j+1}^A=U_j^AK_j^A$ for $j\ge1$ and $K_j^A=U_j^AK_{j+1}^A$ for $j\le0$. The map
+$K_j^A\zeta\mapsto a_j\otimes\zeta$, $\zeta\in\mathcal H_1$, is a unitary from $\mathcal H_\psi$ to $\ell^2(\ZZ)\otimes\mathcal H_1$. By \eqref{eq:F} it transforms $Z_A,F_A,W_A$ into $Z_A^*\otimes\one$, $F_A^*\otimes\one$, $W_A^*\otimes\one$, and an operator $Q\in\mathcal B$ into $\one\otimes Q|_{\mathcal H_1}$.
+
+The same argument with the roles of the parties exchanged shows that $\mathcal H_\psi$ is the orthogonal sum of the closures of $\mathcal A\psi_l$, with unitaries $K_l^B$, and that there $\mathcal B$ acts as the algebra of the operators $B_y^*$ on the index $l$. Under this identification $\psi_1$ is $b_1\otimes\psi_1$, and $F_B^*$ and $W_B^*$ lead from $b_1$ to every $b_l$. So the space $\mathcal H_1$, the closure of $\mathcal B\psi_1$, has the orthonormal basis $K_l^B\psi_1/y_1$, $l\in\ZZ$. So the vectors $e_{jl}=K_j^AK_l^B\psi_1/y_1$ are an orthonormal basis of $\mathcal H_\psi$, and $V:e_{jl}\mapsto a_j\otimes b_l$ transforms the $A_x$ and $B_y$ as
+stated. By \eqref{eq:steps} $\psi_j/y_j=U^A_{j-1}U^B_{j-1}\psi_{j-1}/y_{j-1}$, and similarly for the other direction, so $\psi_j=y_je_{jj}$ and $V\psi=\psi^*$.
+
+\emph{Part (a) for projectors.} Lemma~\ref{lem:optimal} holds for the vector $\psi\in\HA\otimes\HB\otimes\mathcal H_P$, because the operators of the two parties act on different factors. Let $\mathcal K\subset\HA$ be the support of the reduced state of $\psi_1$ on Alice's side, a subspace of $\{Z_A=x_1\}$. By \eqref{eq:steps} the support of $\psi_{j+1}$ is the image of the support of $\psi_j$ under $U_j^A$, which is isometric there. So with the products $K_j^A$, now as operators on $\HA$, the support of $\psi_j$ is $K_j^A\mathcal K$, and $\psi_j=(y_j/y_1)(K_j^A\otimes K_j^B\otimes\one)\psi_1$. The spaces $K_j^A\mathcal K$ are mutually orthogonal, because the $x_j$ are distinct. Let $\mathcal K_A=\HA\oplus\HA$ and let $V_A$ be the isometry with $V_AK_j^A\zeta=a_j\otimes(\zeta\oplus0)$ for $\zeta\in\mathcal K$ and
+$V_A\zeta=a_1\otimes(0\oplus\zeta)$ for $\zeta$ orthogonal to all the $K_j^A\mathcal K$. As in part (b), $\bigoplus_jK_j^A\mathcal K$ is invariant under $Z_A$, $F_A$, $W_A$, hence under the $A_x$, and $V_AA_x=(A_x^*\otimes\one)V_A$ on it. The same holds for Bob. With $\xi=\psi_1/y_1$, embedded in $\mathcal K_A\otimes\mathcal K_B\otimes\mathcal H_P$, we get $(V_A\otimes V_B\otimes\one)\psi=\sum_jy_ja_j\otimes b_j\otimes\xi=\psi^*\otimes\xi$. Since $\psi$ is in the tensor product of the two invariant subspaces and $\mathcal H_P$, the formula with $P$ and $Q$ follows.
+
+\emph{Effects.} Let now $0\le A_x,B_y\le\one$ on $\mathcal H$ in (b), or on $\mathcal H=\HA\otimes\HB\otimes\mathcal H_P$ in (a). On $\mathcal H\otimes\mathbb C^2\otimes\mathbb C^2$ let $\hat A_x$ be the operator with the blocks $A_x$, $(A_x-A_x^2)^{1/2}$, $(A_x-A_x^2)^{1/2}$, $\one-A_x$ with respect to the standard basis $e_1,e_2$ of the first factor $\mathbb C^2$, and let $\hat B_y$ be the similar operator for the second factor. These are projectors, and the $\hat A_x$ commute with the $\hat B_y$, because the blocks are functions of $A_x$ and of $B_y$. Let $E\zeta=\zeta\otimes e_1\otimes e_1$. Then
+\begin{equation}\label{eq:dilation}
+ E^\dagger\hat P\hat QE=PQ\qquad\text{for }P\in\{\one,A_1,A_2,A_3\},\ Q\in\{\one,B_1,B_2,B_3\},
+\end{equation}
+so the projectors with the state $E\psi$ have the value $\Is$ too. Let $\hat{\mathcal H}$ be the closed subspace that they generate from $E\psi$, and $\hat{\mathcal B}$ the von Neumann algebra generated by the $\hat B_y$. By the proof of (b) for projectors $\hat{\mathcal H}$ is the sum of the closures of $\hat{\mathcal B}\hat\psi_j$, where $\hat\psi_j$ is the projection of $E\psi$ to the label $u_j$ of Bob; so $\hat\psi_j\in\hat{\mathcal B}E\psi$, and $\hat{\mathcal H}$ is the closure of $\hat{\mathcal B}E\psi$. Let $\Pi$ be the projector onto $e_1$ in the first factor $\mathbb C^2$. It commutes with $\hat{\mathcal B}$, and $\Pi E\psi=E\psi$, so $\Pi$ is the identity on $\hat{\mathcal H}$. The same is true for the second factor. Hence $\hat{\mathcal H}$ is contained in the range of $E$. For $E\zeta\in\hat{\mathcal H}$ it follows that $\hat A_xE\zeta=EE^\dagger\hat A_xE\zeta=EA_x\zeta$ and $\hat B_yE\zeta=EB_y\zeta$. So $\hat{\mathcal H}=E\mathcal H_\psi$, and the unitary of (b) for the projectors, multiplied by $E$, is the one for the effects. In (a) we have $\hat P\hat QE\psi=EPQ\psi$, and $E=E_A\otimes E_B\otimes\one$ with $E_A\zeta=\zeta\otimes e_1$ on $\HA$ and $E_B\zeta=\zeta\otimes e_1$ on $\HB$. So $V_AE_A$ and $V_BE_B$ have the stated property, if $V_A$ and $V_B$ are the isometries for the projectors.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:point}]
+By Section~\ref{sec:certificate} and \eqref{eq:dilation} the supremum is $\Is$. By Theorem~\ref{thm:unique}(b) all the expectations $\mean{A_x}$, $\mean{B_y}$, $\mean{A_xB_y}$ of an optimal strategy are those of $\psi^*$. A finite-dimensional strategy with the same correlation would have the value $\Is$, against Theorem~\ref{thm:rate}. In the strategy \eqref{eq:ideal} the vectors $(P^*\otimes Q^*)\psi^*$ with $P^*\in\{\one,Z_A^*\}$, $Q^*\in\{\one,Z_B^*\}$ are combinations of the $a_j\otimes b_j$;
+$X_A^*$ and $W_A^*$ change the index of $a_j$ to one of its neighbours, $X_A^*$ to the neighbour across an edge $\{j,j+1\}$ with even $j$ and $W_A^*$ across an edge with odd $j$, and for Bob it is the opposite. So of the expectations of $\{Z_A,X_A,W_A\}$, $\{Z_B,X_B,W_B\}$ and of their products only $\mean{Z_A}$, $\mean{Z_B}$, $\mean{Z_AZ_B}$, $\mean{X_AW_B}$ and $\mean{W_AX_B}$ can be different from $0$. The symmetry $j\mapsto2-j$ gives $\mean{Z_B}=-\mean{Z_A}$, and
+$\mean{X_AW_B}=\mean{W_AX_B}$. With $z=\mean{Z_A}$, $q=\mean{Z_AZ_B}$ and $r=\mean{X_AW_B}$ the formulas follow.
+\end{proof}
+
+\section{Robustness}\label{sec:robust}
+
+In this section, except for the last step of the proof of Theorem~\ref{thm:robust}, $A_x$, $B_y$ are projectors on a Hilbert space $\mathcal H$ with $A_xB_y=B_yA_x$, and $\psi\in\mathcal H$ is a unit vector with a value of at least $\Is-\varepsilon$. For a tensor-product strategy with the purification $\psi$ we take $\mathcal H=\HA\otimes\HB\otimes\mathcal H_P$. We use \eqref{eq:decomposition} and \eqref{eq:small} with $\varphi=\varphi_0$ and $\Delta=\Delta_0$. Let $\mathcal A$ and $\mathcal B$ be the von Neumann algebras generated by the $A_x$ and by the $B_y$. For two vectors we write $v\simeq v'$ if $\|v-v'\|\le K\varepsilon^{1/2}$, and for two sequences of vectors $(v_j)\simeq(v_j')$ if $\sum_j\|v_j-v_j'\|^2\le K\varepsilon$.
+
+\begin{lemma}\label{lem:gap}
+Let $T^*$ be the operator $T$ of the strategy \eqref{eq:ideal}. There is $\kappa>0$ with $\|(\Lambda-T^*)\zeta\|\ge\kappa\|\zeta\|$ for all $\zeta\in\ell^2(\ZZ)\otimes\ell^2(\ZZ)$ that are orthogonal to $\psi^*$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are unit vectors $\zeta_n$ orthogonal to $\psi^*$ with $\mean{\zeta_n,(\Lambda-T^*)\zeta_n}\to0$. They are states of strategies with the operators \eqref{eq:ideal}, and for a subsequence the distributions $\mu_n$ of the labels converge to a measure $\mu$. By Lemma~\ref{lem:transport} $\mu$ is concentrated on the points $(x_j,u_j)$. Each of them has a neighbourhood that contains no other pair $(x_i,u_{i'})$, so $|\mean{a_j\otimes b_j,\zeta_n}|^2\to\mu(\{(x_j,u_j)\})$, and these numbers have the sum $1$. So a subsequence of $(\zeta_n)$ converges in norm to a unit vector $\zeta$ in the span of the $a_j\otimes b_j$. It is orthogonal to $\psi^*$ and has the value $\Is$. By \eqref{eq:steps} it is a multiple of $\psi^*$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:party}
+There is an isometry $V_A:\mathcal H\to\ell^2(\ZZ)\otimes\mathbb C^2\otimes\mathcal H$, with matrix elements in $\mathcal A$, such that $V_AP\psi\simeq(P^*\otimes\one)V_A\psi$ for $P\in\{Z_A,X_A,W_A\}$. Moreover, for each of these $P$ there is $Y\in\mathcal B$ with $\|Y\|\le K$ and $P\psi\simeq Y\psi$. The same is true for Bob.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:robust}]
+Let $V:\mathcal H\to\ell^2(\ZZ)\otimes\ell^2(\ZZ)\otimes\mathcal K$, $\mathcal K=\mathbb C^2\otimes\mathbb C^2\otimes\mathcal H$, be the product of $V_A$ and $V_B$. As a product of isometries it is an isometry, and the order of the two does not matter, because the matrix elements of $V_A$ commute with those of $V_B$. For a tensor-product strategy they are operators on $\HA$ and on $\HB$, so $V$ is the tensor product of an isometry on $\HA$, an isometry on $\HB$ and the identity on $\mathcal H_P$. The matrix elements of $V_A$ also commute with $Q$, so Proposition~\ref{prop:party} gives $V_APQ\psi\simeq(P^*\otimes\one)V_AQ\psi$. Now we apply $V_B$ and use the proposition for $V_BQ\psi$, and get
+\begin{equation}\label{eq:both}
+ VPQ\psi\simeq(P^*\otimes Q^*\otimes\one)V\psi
+\end{equation}
+for $P\in\{\one,Z_A,X_A,W_A\}$, $Q\in\{\one,Z_B,X_B,W_B\}$, and so for the projectors. Since $\Lambda-T\ge0$ and $\mean{\Lambda-T}\le\varepsilon$, we have $(\Lambda-T)\psi\simeq0$. So $\bigl((\Lambda-T^*)\otimes\one\bigr)V\psi\simeq0$, and by Lemma~\ref{lem:gap} $V\psi\simeq\psi^*\otimes\xi'$ with $\xi'\in\mathcal K$. Here $\bigl|\|\xi'\|-1\bigr|\le K\varepsilon^{1/2}$, so for small $\varepsilon$ also $V\psi\simeq\psi^*\otimes\xi$ with the unit vector $\xi=\xi'/\|\xi'\|$. With \eqref{eq:both} this is the theorem for projectors and small $\varepsilon$. For the other $\varepsilon$ it is trivial if $K$ is large.
+
+\emph{Effects.} Let $0\le A_x,B_y\le\one$, and let $\hat A_x$, $\hat B_y$, $E$, $\Pi$ be as in the proof of Theorem~\ref{thm:unique}. By Proposition~\ref{prop:party} for the projectors, $\hat A_xE\psi\simeq YE\psi$ with a bounded operator $Y$ that commutes with $\Pi$. Since $\Pi E\psi=E\psi$, we get $(\one-\Pi)\hat A_x\hat B_yE\psi=\hat B_y(\one-\Pi)\hat A_xE\psi\simeq0$, and the same for the second factor $\mathbb C^2$. So $\hat P\hat QE\psi\simeq EE^\dagger\hat P\hat QE\psi=EPQ\psi$ for all $P$, $Q$ as in \eqref{eq:dilation}, and the theorem for the projectors gives the theorem for the effects, with the isometry $VE$. Its two factors have matrix elements in the algebras of the $A_x$ and of the $B_y$, because this is so for the blocks of $\hat A_x$ and $\hat B_y$. The statement on the correlations follows from $\mean{PQ}=\mean{V\psi,VPQ\psi}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:party}]
+\emph{Vertices and windows.} The vertex $1$ is the centre. For $j\ne1$ let $j'$ be the neighbour of $j$ on the side of $1$. We take $r_0$ in Lemma~\ref{lem:smooth}(i) so small that $R\le\rho'$ on $N$ with a number $\rho'\in[\frac12,1)$. We choose numbers $d_i\in(c_i,c_{i-1})$ with $d_{2-i}=-d_i$, put $d_*=C+r_0$, and choose an even number $l$ with $d_{1-l}>C-r_0$. The vertices with $|j-1|\le l$ are \emph{inner}. For an \emph{outer} vertex $j$ the labels $(x_j,u_j)$ are both near $C$ or both near $-C$; we write $j\in J_+$ and $j\in J_-$. So $J_+$ consists of the odd $j\le-l-1$ and the even $j\ge l+2$, and $J_-$ of the even $j\le-l$ and the odd $j\ge l+3$. The map $j\mapsto j'$ is a bijection from $J_+$ to $J_-\cup\{l+1\}$, and there $W_A^*$ and $F_B^*$ exchange $j$ and $j'$; and it is a bijection from $J_-$ to $J_+\cup\{1-l\}$, and there $F_A^*$ and $W_B^*$ exchange $j$ and $j'$.
+
+The windows of an inner vertex $j$ are $I_j=(d_{i+1},d_i)$ for $x_j=c_i$ and $I_j'=(d_{i+1},d_i)$ for $u_j=c_i$. For $j\in J_\pm$ they are $I_j=I_\pm$ and $I_j'=I'_\pm$ with
+\[ I_+=(d_{-l},d_*),\qquad I'_+=(d_{1-l},d_*),\qquad I_-=-I'_+,\qquad I'_-=-I_+. \]
+The $2l+3$ different windows of Alice are disjoint, and so are those of Bob. If $F_A^*$ exchanges $j$ and $j'$, then $x_j=-x_{j'}$ and $-I_{j'}\subset I_j$; if $F_B^*$ does, then $u_j=-u_{j'}$ and $-I'_{j'}\subset I'_j$. For inner $j$ both are equalities. Up to one of the numbers $\pm d_{-l}$, $-I_-$ is the union of $I_+$ and $I_{1-l}$, and $-I'_+$ is the union of $I'_-$ and $I'_{l+1}$.
+
+Let $P_j=\one(Z_A\in I_j)$ and $Q_j=\one(Z_B\in I_j')$; for outer $j$ these are $P_\pm$ and $Q_\pm$. The windows of $j$ contain exactly those labels of the points of $\zeros$ that belong together: no point $(x,u)$ of $\zeros$ has $x$ in the closure of $I_j$ and $u\notin I'_j$, or $u$ in the closure of $I_j'$ and $x\notin I_j$, or $x$ outside all the windows of Alice. So $\Delta_0$ is bounded below by a positive constant on these closed sets, and by \eqref{eq:small}
+\begin{equation}\label{eq:loc}
+ P_j\psi\simeq Q_j\psi,\qquad{\textstyle\sum}'P_j\psi\simeq\psi,
+\end{equation}
+where $\sum'$ is the sum over the different windows. For inner $j$ the point $(x_j,u_j)$ is the only zero of $\Delta_0$ in the closure of $I_j\times I_j'$; we use Lemma~\ref{lem:smooth}(iii) near it and a positive lower bound of $\Delta_0$ on the rest. For outer $j$ we use \eqref{eq:chi} with $2\Delta_0(x,u)\ge D_1(x,u)$ and $2\Delta_0(x,u)\ge D_1(-u,-x)$. This gives
+\begin{equation}\label{eq:labels}
+ \begin{gathered}
+ Z_AP_j\psi\simeq x_jP_j\psi,\qquad Z_BP_j\psi\simeq u_jP_j\psi\qquad(j\text{ inner}),\\
+ Z_AP_+\psi\simeq\chi(Z_B)P_+\psi,\qquad Z_BP_-\psi\simeq-\chi(-Z_A)P_-\psi;
+ \end{gathered}
+\end{equation}
+outside $N$ let $\chi$ be any bounded Lipschitz continuation. The inverse of $\chi$ on $\chi(N)$ is Lipschitz, because $\chi'>0$ on $N$; let $\chi^-:N\to N$ be a Lipschitz continuation of it. For a Lipschitz function $f$ on $[-d_*,d_*]$ let $f^\flat$ be $f(x_j)$ on $I_j'$ for inner $j$, $f\circ\chi$ on $I'_+$, $f(-\chi^-(-u))$ for $u\in I'_-$, and $0$ elsewhere. Then
+\begin{equation}\label{eq:flat}
+ f(Z_A)P_j\psi\simeq f^\flat(Z_B)P_j\psi\quad\text{for all windows}.
+\end{equation}
+Here and in \eqref{eq:f} the constant depends on $f$. We use finitely many functions, made of $t$, $b(t)$ and $R(\pm t)$; they are Lipschitz on $[-d_*,d_*]$, because $d_*<1$ and $g$ is positive with bounded slopes.
+Finally, $H_A\psi\simeq0$ and $H_B\psi\simeq0$ in \eqref{eq:small} mean
+\begin{equation}\label{eq:FW}
+ F_A\psi\simeq R(Z_A)W_B\psi,\qquad W_A\psi\simeq R(Z_B)F_B\psi .
+\end{equation}
+Indeed $H_A=b(Z_A)(R(Z_A)-F_AW_B)$, $b$ is bounded below except near $\pm1$, and there $\Delta_0$ is bounded below; the same for $H_B=b(Z_B)(R(-Z_B)-W_AF_B)$, and $R(-t)=1/R(t)$.
+
+\emph{Step 1: a contraction.} Let $S_1=P_1$ and, for $j\ne1$,
+\[ S_j=S_{j'}UP_j,\qquad U=F_A\text{ or }W_A,\text{ where }U^*a_j=a_{j'}. \]
+Then $S_j=S_jP_j$ and $S_j^\dagger S_j\le P_j$. For the outer vertices more is true:
+\begin{equation}\label{eq:contraction}
+ \sum_{j\in J_+}S_j^\dagger S_j\le P_+,\qquad\sum_{j\in J_-}S_j^\dagger S_j\le P_- .
+\end{equation}
+We prove it by induction for the partial sums over $|j-1|\le n$. If it holds for $n$, then the partial sum of the first sum for $n+1$ is at most $P_+W_A(P_-+S_{l+1}^\dagger S_{l+1})W_AP_+\le P_+W_A(P_-+P_{l+1})W_AP_+\le P_+$, and for the second one it is at most $P_-F_A(P_++P_{1-l})F_AP_-\le P_-$. So $\sum_jS_j^\dagger S_j\le\sum'P_j\le\one$, and $V^0=\sum_ja_j\otimes S_j:\mathcal H\to\ell^2(\ZZ)\otimes\mathcal H$ is a contraction with matrix elements in $\mathcal A$. In particular $v\simeq v'$ implies $(S_jv)\simeq(S_jv')$; we use this all the time.
+
+\emph{Step 2: $F_A$ and $W_A$.} Let $F_A^*$ exchange $j$ and $j'$. Then $S_{j'}F_A=S_{j'}P_{j'}F_AP_j=S_j$, because $-I_{j'}\subset I_j$, and $S_jF_A=S_{j'}F_AP_jF_A=S_{j'}$ for the same reason. So $V^0F_A=(F_A^*\otimes\one)V^0$.
+
+Let $W_A^*$ exchange $j$ and $j'$, and let $v=P_{j'}W_A(\one-P_j)\psi$. By \eqref{eq:loc} and \eqref{eq:FW}
+\[ v\simeq P_{j'}(\one-Q_j)W_A\psi\simeq P_{j'}(\one-Q_j)R(Z_B)F_B\psi\simeq R(Z_B)F_B\,\one(-Z_B\notin I'_j)\,Q_{j'}\psi=0, \]
+because $-I'_{j'}\subset I'_j$. Also $P_{j'}W_A(\one-P_j)W_A\psi\simeq R(Z_B)F_Bv\simeq0$. Now $S_{j'}W_A\psi-S_j\psi=S_{j'}v$ and $S_jW_A\psi-S_{j'}\psi=-S_{j'}W_A(\one-P_j)W_A\psi$. There are only finitely many different vectors $v$, so with \eqref{eq:contraction} $V^0W_A\psi\simeq(W_A^*\otimes\one)V^0\psi$.
+
+\emph{Step 3: the labels.} Let $\delta_j=\|(Z_B-u_j)S_j\psi\|$. For inner $j$ we have $\delta_j\le K\varepsilon^{1/2}$ by \eqref{eq:labels}. Let $j\in J_+$. Then $W_AP_+\psi\simeq Q_+W_A\psi\simeq Q_+R(Z_B)F_B\psi$, so
+\[ (S_j\psi)_{j\in J_+}\simeq\bigl(Q_+R(Z_B)F_BS_{j'}\psi\bigr)_{j\in J_+}. \]
+Since $(Z_B-u_j)F_B=-F_B(Z_B-u_{j'})$ and $R\le\rho'$ on $I'_+$, we get $\delta_j\le\rho'\delta_{j'}+\nu_j$ with $\sum_j\nu_j^2\le K\varepsilon$.
+
+Let $j\in J_-$ and $i=j'$. Then $x_i=-x_j$ and $u_j=-\chi(-x_j)=-\chi(x_i)$. By \eqref{eq:labels} and \eqref{eq:FW}, for $j\in J_-$ as sequences,
+\begin{multline*}
+ (Z_B-u_j)S_j\psi\simeq-S_j\bigl(\chi(-Z_A)+u_j\bigr)\psi=-S_i\bigl(\chi(Z_A)-\chi(x_i)\bigr)F_A\psi\\
+ \simeq-W_BS_i\bigl(\chi(Z_A)-\chi(x_i)\bigr)R(Z_A)\psi.
+\end{multline*}
+For $i=1-l$ this is $\simeq0$ by \eqref{eq:labels}. For $i\in J_+$ we have $x_i=\chi(u_i)$, and by \eqref{eq:labels} we may replace $Z_A$ by $\chi(Z_B)$, so that the last vector becomes $-W_B\bigl(\chi(\chi(Z_B))-\chi(\chi(u_i))\bigr)R(\chi(Z_B))Q_+S_i\psi$. Hence again $\delta_j\le\rho'\delta_{j'}+\nu_j$ with $\sum_j\nu_j^2\le K\varepsilon$. Along the two halves of the chain these recursions give $\sum_j\delta_j^2\le K\varepsilon$.
+
+It follows that
+\begin{equation}\label{eq:f}
+ V^0f(Z_A)\psi\simeq(f(Z_A^*)\otimes\one)V^0\psi
+\end{equation}
+for every Lipschitz function $f$ on $[-d_*,d_*]$, that is, $(S_jf(Z_A)\psi)\simeq(f(x_j)S_j\psi)$. For inner $j$ this is \eqref{eq:labels}. For $j\in J_+$ we replace $Z_A$ by $\chi(Z_B)$ and use $x_j=\chi(u_j)$ and the bound for the $\delta_j$. For $j\in J_-$ and $i=j'$ we have $S_jf(Z_A)\psi=S_if(-Z_A)F_A\psi\simeq W_BS_if(-Z_A)R(Z_A)\psi$, which by the two cases before is $\simeq f(-x_i)W_BS_iR(Z_A)\psi\simeq f(x_j)S_iF_A\psi=f(x_j)S_j\psi$. With Step 2 and $X_A=2F_Ab(Z_A)$ we get $V^0X_A\psi\simeq(X_A^*\otimes\one)V^0\psi$.
+
+\emph{Step 4: the defect.} Let $\Theta=\one-V^{0\dagger}V^0\in\mathcal A$, $\Theta\ge0$. We show $\Theta^{1/2}\psi\simeq0$. We have
+\[ \Theta=\bigl(\one-{\textstyle\sum}'P_j\bigr)+\sum_{j\text{ inner}}\Theta_j+\Theta_++\Theta_-,\qquad\Theta_j=P_j-S_j^\dagger S_j,\quad\Theta_\pm=P_\pm-\sum_{j\in J_\pm}S_j^\dagger S_j, \]
+and all the terms are nonnegative. The first one is $\simeq0$ on $\psi$ by \eqref{eq:loc}, and $\Theta_1=0$. For the others the definition of $S_j$ gives
+\begin{align*}
+ \Theta_j&=P_jU(\one-P_{j'})UP_j+P_jU\,\Theta_{j'}\,UP_j\qquad(j\ne1\text{ inner}),\\
+ \Theta_+&=P_+W_A(\one-P_--P_{l+1})W_AP_++P_+W_A(\Theta_-+\Theta_{l+1})W_AP_+,\\
+ \Theta_-&=P_-F_A(\one-P_+-P_{1-l})F_AP_-+P_-F_A(\Theta_++\Theta_{1-l})F_AP_-.
+\end{align*}
+By \eqref{eq:loc}, \eqref{eq:FW} and \eqref{eq:flat}
+\begin{equation}\label{eq:UP}
+ W_AP_j\psi\simeq Q_jR(Z_B)F_B\psi,\qquad P_iF_A\psi\simeq W_BR(Z_A)P_i\psi\simeq W_BR^\flat(Z_B)Q_iP_i\psi .
+\end{equation}
+The first terms of the three lines contribute at most $K\varepsilon$ to the expectation in $\psi$. For $U=F_A$ and inner $j$ the label $Z_A$ of $F_AP_j\psi$ is in $-I_j=I_{j'}$, so $(\one-P_{j'})F_AP_j\psi=0$. In the last line it is in $-I_-$, so $(\one-P_+-P_{1-l})F_AP_-\psi=\one(Z_A=d_{-l})F_A\psi$, and this is $\simeq0$ by \eqref{eq:FW} and \eqref{eq:loc}, because $d_{-l}$ is in no window. For $U=W_A$, \eqref{eq:UP} gives $W_AP_j\psi\simeq R(Z_B)F_B\one(-Z_B\in I'_j)\psi$. For inner $j$ we have $-I'_j=I'_{j'}$, and $-I'_+$ is $I'_-\cup I'_{l+1}$ up to the point $-d_{-l}$, which is in no window of Bob. So by \eqref{eq:loc} $W_AP_j\psi\simeq R(Z_B)F_BP_{j'}\psi$ and $W_AP_+\psi\simeq R(Z_B)F_B(P_-+P_{l+1})\psi$, and $\one-P_{j'}$ and $\one-P_--P_{l+1}$ annihilate these vectors. For the second terms we use that the operators $\Theta_i^{1/2}$ and $\Theta_\pm^{1/2}$ commute with $\mathcal B$, and for $U=F_A$ that $\Theta_{j'}^{1/2}F_AP_j\psi=\Theta_{j'}^{1/2}P_{j'}F_A\psi$, because $-I_{j'}\subset I_j$; in the last line the same is true for $\Theta_+$ and $\Theta_{1-l}$. By \eqref{eq:UP} this gives $\|\Theta_j^{1/2}\psi\|\le K\|\Theta_{j'}^{1/2}\psi\|+K\varepsilon^{1/2}$ for the inner vertices, hence $\|\Theta_j^{1/2}\psi\|\le K\varepsilon^{1/2}$ for all of them. For the other two the norms of $Q_+R(Z_B)$ and of $R^\flat(Z_B)Q_+=R(\chi(Z_B))Q_+$ are at most $\rho'$, so
+\[ \|\Theta_+^{1/2}\psi\|\le\rho'\|\Theta_-^{1/2}\psi\|+K\varepsilon^{1/2},\qquad\|\Theta_-^{1/2}\psi\|\le\rho'\|\Theta_+^{1/2}\psi\|+K\varepsilon^{1/2}. \]
+So both are at most $K\varepsilon^{1/2}$, and $\Theta^{1/2}\psi\simeq0$.
+
+\emph{Conclusion.} By \eqref{eq:FW} and \eqref{eq:flat} each of the vectors $Z_A\psi$, $X_A\psi=2b(Z_A)F_A\psi$, $W_A\psi$ is $\simeq Y\psi$ with an operator $Y\in\mathcal B$, $\|Y\|\le K$. It commutes with $\Theta^{1/2}$. So $\Theta^{1/2}P\psi\simeq0$ for $P\in\{Z_A,X_A,W_A\}$. Let $e_1,e_2$ be the standard basis of $\mathbb C^2$ and
+\[ V_A\zeta=\sum_ja_j\otimes e_1\otimes S_j\zeta+a_1\otimes e_2\otimes\Theta^{1/2}\zeta. \]
+This is an isometry, and by Steps 2 and 3 it has the required property.
+
+For Bob we exchange the parties with $Z_A\to-Z_B$, $Z_B\to-Z_A$, $X_A\leftrightarrow X_B$, $W_A\leftrightarrow W_B$. This leaves $T$ invariant, and the strategy \eqref{eq:ideal} too, with $a_j\leftrightarrow b_{2-j}$.
+\end{proof}
+
+\emph{The rate again.} Theorem~\ref{thm:robust} contains the lower half of Theorem~\ref{thm:rate}. As in Section~\ref{sec:lower} it is enough to consider a vector $\psi\in\HA\otimes\HB$ of Schmidt rank at most $k$. Then $(V_A\otimes V_B)\psi$ has Schmidt rank at most $k$ too. The square of its distance from $\psi^*\otimes\xi$ is at least the sum of the squares of all the Schmidt coefficients of $\psi^*\otimes\xi$ except the $k$ largest ones, and this is at least the sum of the $y_j^2$ except the $k$ largest ones, which is at least $\rho^k/K$. So $K\varepsilon\ge\rho^k/K$. The proof of Section~\ref{sec:lower} is longer but needs neither Section~\ref{sec:unique} nor the second program.
+
+\section{The two programs}\label{sec:programs}
+
+Both programs are in Python~3, use only integers and fractions of integers, need only the standard library, and run in a few seconds. They are ancillary files of this article, and they are also in the repository \url{https://github.com/falker47/i3322-local-dimension}. The data in \file{critical.json} were found in floating point by \file{gen\_critical.py}; the proofs do not depend on how they were found. The SHA-256 digest of this file is
+\begin{center}
+\small\file{5473a412526034c1fb2fa29d6e8c1e2d02d5caafe7716444cceae71601630eda}
+\end{center}
+
+\emph{\file{check\_critical.py}} proves the following. (1) An explicit chain with $141$ vertices, rational labels and the ends $1$ and $-1$ has a value larger than $0.250875$; its Rayleigh quotient is evaluated in fractions. (2) There is a positive function $h_1$ on $[-1,1]$, linear between $346$ rational nodes, with $w(x)/h_1(x)+h_1(u)\le1.25088-xu-\frac12(x-u)$. With
+$\varphi(t)=b(t)(h_1(-t)/h_1(t))^{1/2}$ the argument for \eqref{eq:Delta0} and \eqref{eq:decomposition} gives $T\le1.25088$ for every strategy. These two facts are \eqref{eq:interval}. (3) The inequalities \eqref{eq:h} for the function $h$ of Lemma~\ref{lem:certificate}. (4) Parts (a) and (b) of that lemma. After multiplication by $h_1(x)$ or $h(x)$ the inequalities in (2) and (3) are affine in $u$ and quadratic in $x$ between two nodes, and those in (4) are quadratic in $t$; so all of them reduce to finitely many quadratic polynomials with rational coefficients on $[0,1]$. (5) The inequalities between $C$, $\rho$, $p_0$, $g_0$, \dots\ that occur in the proofs, for all $\Is$ in the interval \eqref{eq:interval}, by interval
+arithmetic in integers with outward rounding.
+
+\emph{\file{check\_unique.py}} proves the statements of Section~\ref{sec:unique}: the bounds \eqref{eq:near}, $\eta_2$ larger than the image of $\eta_1$, $\pi>0$, the range of $t$, and (0), (A), (B). The numbers are intervals with a first-order dependence on $\Is$, so that one run covers the whole interval \eqref{eq:interval}. Between two start values the labels lie between those of the two ends, because they are monotone, and $\gamma$ is a concave function of the label by \eqref{eq:pi}. The least margins that the program proves are $4.1\times10^{-4}$ in (A) and $4.07\times10^{-3}$ in (B). As a test of the formula \eqref{eq:tau}, on which (B) depends, the program also compares $\pi$, for one value of $\Is$ and to three digits, with difference quotients of $t$ and $Q$.
+
+\section{Discussion}
+
+The number $\rho$ belongs to the two ends of the chain, where the labels are almost constant: $\rho$ is the ratio of two consecutive Schmidt coefficients there, and the value lost by a cut is of the order of the product of the two coefficients at the cut. Theorem~\ref{thm:rate} says that no strategy in dimension $k$ does better, up to a constant factor. Let $v_k$ be the best value of an open chain with $k$ vertices. As in Refs.~\cite{PV10,Falconi} an end label can be $\pm1$ or $0$; at an end label $0$ the operator $X$ fixes the last vector, and the diagonal element of $J$ there is larger by $\frac12$. In floating point $(\Is-v_k)/\rho^k$ tends to
+$2.6541\times10^{-3}$ for even $k$ and to $2.6466\times10^{-3}$ for odd $k$; its least value for $12\le k\le100$ is $2.7\times10^{-4}$, at $k=40$. The best chains have the ends $1$ and $0$ for $12\le k\le79$, and $1$ and $-1$ from $k=80$ on, as already found in Ref.~\cite{PV10}. We expect that $\beta_k=v_k$ for all $k\ge12$; this is proved only for $k=12$ \cite{Falconi}.
+
+Three questions remain. The first one is an explicit constant $K$ in Theorem~\ref{thm:robust}. The second one is the value of the constants $c$ and $c'$ in Theorem~\ref{thm:rate}, and the limit of $(\Is-\beta_k)/\rho^k$ along even and odd $k$. The third one is which other Bell inequalities behave in the same way. The argument
+uses the special form \eqref{eq:T}: two measurements of each party that generate a label and an operator that changes its sign, and a third measurement that appears linearly.
+
+\paragraph{Acknowledgments and use of AI.}
+The author wrote the research brief and directed the research. Anthropic Claude was the tool for exploring the problem, developing
+the proofs and the programs, searching the literature, comparing the citations with their sources and drafting the text. The tool is not
+an author. The author takes responsibility for the research, text, proofs and code.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt plus 1pt}
+
+\bibitem{Froissart} M.~Froissart, Il Nuovo Cimento B \textbf{64}, 241 (1981).
+
+\bibitem{CollinsGisin} D.~Collins and N.~Gisin, J.~Phys.~A: Math.~Gen. \textbf{37}, 1775
+(2004), arXiv:quant-ph/0306129.
+
+\bibitem{PV10} K.~F.~P\'al and T.~V\'ertesi, Phys.~Rev.~A \textbf{82}, 022116 (2010),
+arXiv:1006.3032.
+
+\bibitem{Pauwels} J.~Pauwels, \emph{The quantum supremum of the $I_{3322}$ Bell inequality
+is not attained in finite dimension} (2026), arXiv:2608.29734.
+
+\bibitem{Coladangelo} A.~Coladangelo, \emph{The $I_{3322}$ Bell inequality requires infinite
+dimensions} (2026),\newline arXiv:2609.06038.
+
+\bibitem{Douglas} S.~Douglas, \emph{The $I_{3322}$ quantum value is attained spatially but
+not in finite dimension} (2026), arXiv:2609.05555.\newline
+Repository: \url{https://github.com/Apsiape/i3322-exact-wall}.
+
+\bibitem{Mghirbi} N.~Mghirbi, \emph{Critical Bellman--Jacobi dynamics for reversible Bell
+functionals} (2026), preprint on Zenodo, doi:10.5281/zenodo.22688831.
+
+\bibitem{KrohnGrimberghe} A.~Krohn-Grimberghe, \emph{Certified exact identification of the
+$I_{3322}$ quantum value} (2026), arXiv:2609.29693.
+
+\bibitem{Lin} D.~Lin, \emph{An exact matching characterization of the finite-dimensional
+projective tensor supremum of the $I_{3322}$ Bell inequality} (2026), manuscript.\newline
+Repository: \url{https://github.com/LeoLam233/i3322-exact-value}.
+
+\bibitem{Kremer} C.~Kremer, \emph{A thousand-place interval for $I_{3322}$ and a strict step in the NPA
+hierarchy} (2026), preprint on Zenodo, doi:10.5281/zenodo.25138206.
+
+\bibitem{He} Z.~He, \emph{An explicit local-dimension bound for near-optimal $I_{3322}$
+correlations} (2026), doi:10.5281/zenodo.25147772 (removed from Zenodo in December 2026; the abstract is still registered at DataCite).
+
+\bibitem{Connor} V.~Connor, \emph{Maximal $I_{3322}$ violation requires infinite local
+dimension} (2026), manuscript on ResearchGate, publication 411054732.\newline
+Verification code: doi:10.5281/zenodo.22032793.
+
+\bibitem{Sasmal} S.~Sasmal, R.~K.~Singh, P.~Roy, and A.~K.~Pan, Quantum Sci.~Technol. \textbf{11},
+045014 (2026), arXiv:2603.15018.
+
+\bibitem{MayersYao} D.~Mayers and A.~Yao, Quantum Inf.~Comput. \textbf{4}, 273 (2004),
+arXiv:quant-ph/0307205.
+
+\bibitem{SupicBowles} I.~\v{S}upi\'c and J.~Bowles, Quantum \textbf{4}, 337 (2020),
+arXiv:1904.10042.
+
+\bibitem{PSZZ} C.~Paddock, W.~Slofstra, Y.~Zhao, and Y.~Zhou, Ann.~Henri Poincar\'e \textbf{25}, 4283
+(2024), arXiv:2301.11291.
+
+\bibitem{ColadangeloStark} A.~Coladangelo and J.~Stark, Nat.~Commun. \textbf{11}, 3335 (2020),
+arXiv:1804.05116.
+
+\bibitem{Nielsen} T.~G.~Nielsen, \emph{Playing nonlocal games using infinite-dimensional strategies},
+BSc project, University of Copenhagen (2019).
+
+\bibitem{YangQian} Y.-G.~Yang and C.~Qian, \emph{Schmidt rank and the attainment of maximal
+Bell violations} (2026), arXiv:2612.25533.
+
+\bibitem{Ercan} E.~Ercan, \emph{Three-by-four-question Bell self-tests of every pure bipartite
+state} (2026), preprint on Zenodo, doi:10.5281/zenodo.25482979.
+
+\bibitem{DouglasMghirbi} S.~Douglas and N.~Mghirbi, \emph{Perfect play in a finite nonlocal game requires
+infinite entanglement entropy} (2026), preprint on Zenodo, doi:10.5281/zenodo.23932017.
+
+\bibitem{PaddockSchmidt} C.~Paddock and S.~Schmidt, \emph{A commuting operator self-test for exact
+entanglement embezzlement} (2026), arXiv:2609.38083.
+
+\bibitem{Falconi} M.~Falconi, \emph{The maximum of the $I_{3322}$ Bell inequality up to local dimension twelve}, version 8
+(30 December 2026), \url{https://github.com/falker47/i3322-local-dimension}; version 7, up to local dimension eleven, is arXiv:2612.40716v3.
+
+\bibitem{Maley} A.~J.~Maley, five preprints on Zenodo (29 December 2026); the last one is \emph{The maximum of the
+$I_{3322}$ Bell inequality in local dimension ten}, doi:10.5281/zenodo.25768838.
+
+\bibitem{Goh} K.~T.~Goh, J.~Kaniewski, E.~Wolfe, T.~V\'ertesi, X.~Wu, Y.~Cai, Y.-C.~Liang,
+and V.~Scarani, Phys.~Rev.~A \textbf{97}, 022104 (2018), arXiv:1710.05892.
+
+\end{thebibliography}
+
+\end{document}
