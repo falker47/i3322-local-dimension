@@ -116,7 +116,11 @@ The first two versions of this note, of 24 and 28 December 2026, proved $\beta_k
 Maley \cite{Maley} gave proofs for $k\le10$, in five preprints of 29 December 2026, and also a proof of the bound $1/4$ in any finite dimension when
 the first two measurements of one party are projective and have at most three two-dimensional Jordan blocks; the first of the five, for $k=5$ and
 $k=6$, starts from the first version only. The proof for $k\le11$ in Section~\ref{sec:fivepairs} was found independently of these preprints; it is
-already in the third version of this note, of the same day.
+already in the third version of this note, of the same day. A sixth preprint \cite{MaleyTwelve}, of 31 December 2026, starts from the third
+version and treats dimension twelve. It shows that $\beta_{12}$ is the maximum over several classes of strategies, among them those with an aligned
+state (Section~\ref{sec:chains}), and that no strategy in this dimension exceeds $0.250684$; whether $\beta_{12}$ is the maximum over all of them is left open there.
+Theorem~\ref{thm:twelve} answers this question. Its proof was found independently of that preprint, and has been public since 30 December 2026 in the
+repository of this note, \url{https://github.com/falker47/i3322-local-dimension}.
 
 We begin with $k=3$ (Theorem~\ref{thm:beta3}), where the proof is simpler and gives more than the bound.
 There we write the Bell operator in the variables
@@ -2988,8 +2992,11 @@ For $k=13$ Theorem~\ref{thm:twelve} leaves only the case in which each party has
 Section~\ref{sec:twelve} one needs a new matrix weight, for the chain with thirteen vertices. The second question concerns the strategies with
 value $1/4$. They are known in dimension at most three (Theorem~\ref{thm:optimal}), for a single Jordan angle per party
 (Proposition~\ref{prop:equality}) and, by \eqref{eq:corpart} and Ref.~\cite{Kaniewski}, if $\mean{Z_A}\le\mean{Z_B}$. The proof of
-Section~\ref{sec:fivepairs} does not follow the cases of equality, so for the other strategies in the dimensions four to eleven the
-question is open; so is the question whether the strategy with the value $\beta_{12}$ is unique in dimension twelve, up to local unitaries and the symmetries of $\Ibell$. The third one is a proof of the main theorem without a computer. For two other Bell
+Section~\ref{sec:fivepairs} does not follow the cases of equality. For the dimensions four to eleven an answer was announced on 31 December 2026 in
+Ref.~\cite{Cao}, starting from the third version of this note: if the state has Schmidt number at most eleven, then
+$\tfrac14-\Ibell\ge2^{-64}(5-\mean{\mathcal C})$, with $\mathcal C$ as in \eqref{eq:corpart}. This would mean that every strategy with the value $1/4$ has
+$\mean{\mathcal C}=5$, so that it is one of those described in Ref.~\cite{Kaniewski}. We have not checked that proof. It is also open whether the strategy with the
+value $\beta_{12}$ is unique in dimension twelve, up to local unitaries and the symmetries of $\Ibell$. The third one is a proof of the main theorem without a computer. For two other Bell
 inequalities with binary outcomes the dependence of the maximal value on the Schmidt rank
 was studied recently in Ref.~\cite{YangQian}.
 
@@ -3101,6 +3108,9 @@ and six}, doi:10.5281/zenodo.25749657, and \emph{The maximum of the $I_{3322}$ B
 $k=7$, doi:10.5281/zenodo.25754475; $k=8$, doi:10.5281/zenodo.25760319;\newline
 $k=9$, doi:10.5281/zenodo.25762843; $k=10$, doi:10.5281/zenodo.25768838.
 
+\bibitem{MaleyTwelve} A.~J.~Maley, \emph{$I_{3322}$ in dimension twelve: sharp restricted optima and an
+unrestricted upper bound} (31 December 2026), preprint on Zenodo, doi:10.5281/zenodo.25825396.
+
 \bibitem{YangQian} Y.-G.~Yang and C.~Qian, \emph{Schmidt rank and the attainment of maximal
 Bell violations} (2026), arXiv:2612.25533.
 
@@ -3126,6 +3136,10 @@ V.~Scarani, Phys.~Rev.~Lett. \textbf{100}, 210503 (2008), arXiv:0802.0760.
 
 \bibitem{NdlTV} M.~Navascu\'es, G.~de la Torre, and T.~V\'ertesi, Phys.~Rev.~X \textbf{4},
 011011 (2014), arXiv:1308.3410.
+
+\bibitem{Cao} H.~Cao (GitHub user \texttt{gitchw}), \emph{A deficit bound and all equality cases for the $I_{3322}$ ceiling of Falconi v3
+beyond Yu \#13727} (31 December 2026),\newline
+\url{https://github.com/OpenRSI-Foundation/physics-commons/issues/16519}.
 
 \end{thebibliography}
 

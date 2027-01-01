@@ -26,7 +26,7 @@ Two finite steps of its proofs are checked by the programs in `self-testing/anc`
 
 ## Versions of the first paper
 
-- Version 8, 30 December 2026: the exact value in local dimension twelve (Section 11). This is the version in this folder. It is not on arXiv yet; the date in the text, January 2027, is that of the planned arXiv version.
+- Version 8, 30 December 2026: the exact value in local dimension twelve (Section 11). This is the version in this folder. On 1 January 2027 one passage in the introduction, one in the discussion and two references were added, on work by others of 31 December 2026; no result or proof changed, and the text of 30 December is in commit [`e0129db`](https://github.com/falker47/i3322-local-dimension/tree/e0129db99bb6bbba66ac7079ba55ddf3aa5ca40b). It is not on arXiv yet; the date in the text, January 2027, is that of the planned arXiv version.
 - Version 7, 29 December 2026: β_k = 1/4 up to local dimension eleven. It is [arXiv:2612.40716v3](https://arxiv.org/abs/2612.40716v3).
 - Version 6, 28 December 2026: up to local dimension six. It is [arXiv:2612.40716v2](https://arxiv.org/abs/2612.40716v2).
 - Version 4, 23 December 2026: up to local dimension four. It is [arXiv:2612.40716v1](https://arxiv.org/abs/2612.40716v1) and commit [`70f73d7`](https://github.com/falker47/i3322-local-dimension/tree/70f73d78e0182d157badaee2aaae1a43cfbfedac).
