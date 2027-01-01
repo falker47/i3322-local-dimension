@@ -10,11 +10,11 @@ import numpy as np
 M, Q = 2000, 10**10
 
 
-def storage(e, nodes, slack, z=None):
+def storage(Lam, nodes, slack, z=None):
     """the largest h, linear between the nodes, with w(x)/h(x)+h(u) <= D(x,u)-slack at the nodes u and for all x
     from the first node to 1; iteration from above"""
     w = lambda t: (1 - t * t) / 4
-    D = lambda x, u: e - x * u - (x - u) / 2
+    D = lambda x, u: Lam - x * u - (x - u) / 2
     u = np.array(nodes) / M
     h = np.minimum(D(1, u), D(-1, u))
     cap = 0.5 + z * (1 + u) + u / 2 - slack if z else np.inf
@@ -62,10 +62,8 @@ if __name__ == "__main__":
     m, y = chain(141)
     up = [*range(-2000, -1600, 5), *range(-1600, -600, 8), *range(-600, 1000, 16), *range(1000, 2001, 25)]
     low = [*range(-320, 1000, 20), *range(1000, 2001, 10)]
-    out = {
-        "chain": {"half_tangents": m, "vector": y},
-        "upper": {"e": 1250880, "nodes": up, "h": storage(1.25088, up, 1e-7)},
-        "lower": {"e": 1250875, "nodes": low, "h": storage(1.250875, low, 1e-7, 0.16)},
-    }
+    out = {"chain": {"half_tangents": m, "vector": y}}
+    for name, e, nodes, z in ("upper", 1250880, up, None), ("lower", 1250875, low, 0.16):
+        out[name] = {"e": e, "nodes": nodes, "h": storage(e / 10**6, nodes, 1e-7, z)}
     Path(__file__).with_name("critical.json").write_text(json.dumps(out))
     print({k: len(v.get("nodes", v.get("vector"))) for k, v in out.items()})

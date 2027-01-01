@@ -1,13 +1,22 @@
-Ancillary files of "The I3322 Bell inequality self-tests an infinite-dimensional strategy".
+Ancillary files of the article "The I3322 Bell inequality: exact asymptotics in the local dimension and self-testing in
+infinite dimension" by Maurizio Falconi. The numbers of sections, theorems, tables and equations are those of the
+article.
 
-Programs of the proof (Python 3, standard library only; run with Python 3.14 and 3.12). The last line of each is VERIFIED;
-if a check fails, the program stops with an error.
+Programs of the proofs: Python 3.8 or later, standard library only (run with Python 3.12 and 3.14). Start them in this
+folder. The last line of the output is VERIFIED; if a statement fails, the program stops with an error.
 
-  python check_critical.py    the bounds of I*, Lemma 8 and the inequalities between the constants (Sections 3 and 4); reads
-                              critical.json; less than 1 s
-  python check_unique.py      the statements of Section 8; uses the intervals of check_critical.py; 4 s
+  python check_critical.py    the interval (16) for I*, Lemma 9 and the inequalities of Table 3;
+                              reads critical.json; less than 1 s
+  python check_unique.py      the statements of Section 7: the bounds (33), (i)-(iii); uses check_critical.py; 4 s
+  python check_rate.py        digits of the constants of Theorem 1 with proved error bounds; only the numbers in
+                              Corollary 2 use them; reads rate.json, uses the two other programs; less than 1 s
 
-Not part of the proof (floating point):
+Not part of the proofs (floating point):
 
+  python chains.py            Table 1 and the distance 0.35 in Section 2.4 (needs numpy and scipy); 4 s
+  python ideal.py             Table 2 and the numbers in Corollary 5 and Appendix A, with 90 digits (needs mpmath);
+                              less than 1 s
+  python fig_chain.py         writes fig_chain.pdf and fig_loss.pdf, Figures 1 and 2 (needs numpy, scipy and
+                              matplotlib); 20 s
   python gen_critical.py      writes critical.json (needs numpy); 2 s
-  python ideal.py             the numbers of Table 1 and of Corollary 3, with 90 digits (needs mpmath); 1 s
+  python gen_rate.py          writes rate.json; less than 1 s

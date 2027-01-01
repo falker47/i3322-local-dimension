@@ -1,11 +1,11 @@
 # The maximum of the I3322 Bell inequality
 
-Maurizio Falconi, December 2026. ORCID [0009-0005-3162-3651](https://orcid.org/0009-0005-3162-3651)
+Maurizio Falconi, December 2026 to January 2027. ORCID [0009-0005-3162-3651](https://orcid.org/0009-0005-3162-3651)
 
 Two preprints, not peer reviewed:
 
 1. "The maximum of the I3322 Bell inequality up to local dimension twelve": [`beta3_i3322_v8.pdf`](beta3_i3322_v8.pdf). Earlier versions are on arXiv: [2612.40716](https://arxiv.org/abs/2612.40716).
-2. "The I3322 Bell inequality self-tests an infinite-dimensional strategy", 31 December 2026: [`self-testing/i3322_selftest.pdf`](self-testing/i3322_selftest.pdf). It is not on arXiv yet.
+2. "The I3322 Bell inequality: exact asymptotics in the local dimension and self-testing in infinite dimension", 1 January 2027: [`self-testing/i3322_selftest.pdf`](self-testing/i3322_selftest.pdf). It is not on arXiv yet. It replaces "The I3322 Bell inequality self-tests an infinite-dimensional strategy" of 31 December 2026, which is in commit [`b2bd4fd`](https://github.com/falker47/i3322-local-dimension/tree/b2bd4fdcd9637397f7ba7d1b5626c8dcc05334a0).
 
 The I3322 inequality is the simplest bipartite Bell inequality after CHSH, and its maximal quantum value I\* = 0.2508753845… is not attained in finite dimension. Let β_k be its maximum when both local dimensions are at most k.
 
@@ -18,9 +18,9 @@ So a value above 1/4 certifies Schmidt number at least twelve, a value above β�
 
 The second paper proves that
 
-- the optimal strategy is unique: every strategy with the value I\*, also in the commuting-operator model, is the known infinite chain up to local isometries. So I3322 self-tests a state with infinitely many Schmidt coefficients;
-- this is robust: a strategy with the value I\* − ε is within O(√ε) of the optimal one, in any dimension;
-- c ρᵏ ≤ I\* − β_k ≤ c′ ρᵏ for all k, with ρ = 0.9275645797…. So the least local dimension for the value I\* − ε is 13.2991… × ln(1/ε) + O(1).
+- I\* − β_k = (c + o(1)) ρᵏ for k → ∞, with ρ = 0.9275645797…, an explicit function of I\*, and with c = 0.0026466… for odd k and c = 0.0026540… for even k. So the least local dimension in which the value I\* − ε can be reached is 13.2991… × ln(1/ε) up to a bounded error; that this dimension is sufficient was already known;
+- the optimal strategy is unique: up to local isometries, every strategy with the value I\* is the known infinite chain, and a similar statement holds in the commuting-operator model. So I3322 self-tests a state with infinitely many Schmidt coefficients;
+- this is robust: a strategy with the value I\* − ε is within O(√ε) of the optimal one, in any dimension.
 
 Two finite steps of its proofs are checked by the programs in `self-testing/anc`, in integer arithmetic.
 
@@ -51,10 +51,11 @@ First paper:
 
 Second paper, in `self-testing/`:
 
-- `i3322_selftest.pdf`, `i3322_selftest.tex`: the paper and its LaTeX source
-- `anc/critical.json`: the data for Lemma 8 and for the bounds of I\*
-- `anc/check_critical.py`, `anc/check_unique.py`: the programs of the proof
-- `anc/gen_critical.py`, `anc/ideal.py`: the program that found the data, and the numbers of Table 1; they are not part of the proof
+- `i3322_selftest.pdf`, `i3322_selftest.tex`, `fig_chain.pdf`, `fig_loss.pdf`: the paper, its LaTeX source and its figures
+- `anc/critical.json`: the data for Lemma 9 and for the interval that contains I\*
+- `anc/check_critical.py`, `anc/check_unique.py`: the programs of the proofs
+- `anc/check_rate.py`, `anc/rate.json`: digits of the constants with proved error bounds; only the numbers in Corollary 2 use them
+- the other programs in `anc/`: generators of the data, tables and figures; they are not part of the proofs
 
 `SHA256SUMS.txt` has the digests of all these files. `README.txt` in each folder `anc` lists the programs with their commands.
 
@@ -89,8 +90,9 @@ From the folder `self-testing/anc`:
 
 | Command | Expected output |
 |---|---|
-| `python check_critical.py` | `VERIFIED` (bounds of I\*, Lemma 8, inequalities between the constants) |
-| `python check_unique.py` | `VERIFIED` (Section 8: there is only one orbit) |
+| `python check_critical.py` | `VERIFIED` (interval for I\*, Lemma 9, Table 3) |
+| `python check_unique.py` | `VERIFIED` (Section 7: there is only one orbit) |
+| `python check_rate.py` | `VERIFIED` (digits of the constants of Theorem 1) |
 
 Each command ends with exit code 0. On a laptop the four with `--jobs` take one to three minutes each, the others less than half a minute.
 
